@@ -1,7 +1,9 @@
 <?php
-/** Consultation écrite en ligne — enregistrement de la demande et des pièces, puis instructions de règlement. */
+/** Consultation écrite en ligne — enregistrement de la demande et des pièces, puis instructions de règlement.
+ *  Les pièces sont jointes au courriel du cabinet (_pieces.php) ; elles restent aussi sur le serveur, hors racine web. */
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
+require __DIR__ . '/_pieces.php';
 exiger_post();
 controle_anti_robot('consultation');
 limiter_debit('consultation');
@@ -29,7 +31,7 @@ $fichier = rtrim($CONFIG['stockage'], '/') . '/consultation-' . $ref . '/demande
 @file_put_contents($fichier, "Réf. $ref — " . date('c') . "\nFormule : $libelle ($prix €)\nDomaine : $domaine\nNom : $nom\nCourriel : $email\n\nQuestion :\n$question\n\nPièces : " . (implode(', ', $pieces) ?: 'aucune') . "\n");
 // Version structurée, lue par paypal-ipn.php (prix attendu, nom et courriel du client) ; la question reste dans demande.txt.
 @file_put_contents(dirname($fichier) . '/demande.json', json_encode(
-    ['ref' => $ref, 'date' => date('c'), 'formule' => $formule, 'libelle' => $libelle, 'prix' => $prix, 'domaine' => $domaine, 'nom' => $nom, 'email' => $email, 'pieces' => $pieces],
+    ['ref' => $ref, 'date' => date('c'), 'formule' => $formule, 'libelle' => $libelle, 'prix' => $prix, 'domaine' => $domaine, 'nom' => $nom, 'email' => $email, 'pieces' => $pieces, 'suspect' => $suspect],
     JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
 
 $virement = "Par virement de $prix € TTC, référence « $ref » :\n$CONFIG[rib]\nou par chèque à l'ordre de Maître Arnaud Cousin.";
@@ -51,7 +53,23 @@ $corpsClient = "Bonjour,\n\nVotre demande de consultation écrite est bien enreg
 if (!$suspect) { envoyer_mail($email, "Votre demande de consultation écrite ($ref)", $corpsClient); } // suspect : les instructions de règlement restent affichées sur la page de remerciement
 
 $corpsCabinet = ($suspect ? AVERTISSEMENT_SUSPECT : '') . "Consultation écrite — réf. $ref\n\nFormule : $libelle ($prix €)\nDomaine : $domaine\nNom : $nom\nCourriel : $email\nPièces : " . (implode(', ', $pieces) ?: 'aucune') . "\nDossier serveur : " . dirname($fichier) . "\n\nQuestion :\n$question\n";
-$envoye = envoyer_mail($CONFIG['cabinet_email'], ($suspect ? '[SPAM ?] ' : '') . "[SITE] Consultation écrite — $libelle — $nom ($ref)", $corpsCabinet, $email);
+// Pièces refusées à l'enregistrement (type non admis, plafond de 20 Mo, incident de téléversement) : le cabinet en est averti.
+$recues  = count(array_filter((array)($_FILES['pieces']['name'] ?? []), fn($n): bool => is_string($n) && $n !== ''));
+$perdues = max(0, $recues - count($pieces));
+if ($perdues > 0) {
+    $corpsCabinet = "⚠ $perdues pièce(s) jointe(s) par le client n'ont pas été enregistrées (type non admis, poids total supérieur à 20 Mo ou incident de téléversement) : elles sont à lui redemander.\n\n" . $corpsCabinet;
+}
+// Les pièces partent jointes à ce courriel (_pieces.php). Au-delà du plafond horaire commun à tous les visiteurs, la
+// demande part en texte seul et la veille quotidienne envoie les pièces.
+$sujetCabinet = ($suspect ? '[SPAM ?] ' : '') . "[SITE] Consultation écrite — $libelle — $nom ($ref)";
+if ($pieces !== [] && !pieces_quota_ok()) {
+    $envoye = envoyer_mail($CONFIG['cabinet_email'], $sujetCabinet, "⚠ Pièces non jointes : trop de demandes à pièces dans l'heure. Elles restent sur le serveur ; la veille quotidienne les enverra.\n\n" . $corpsCabinet, $email);
+    pieces_etat_ecrire(dirname($fichier), ['ref' => $ref, 'date' => date('c'), 'essais' => 0, 'jointes' => [], 'relayees' => [],
+        'restantes' => array_map('basename', pieces_du_dossier(dirname($fichier)))]);
+    journal('pieces', 'plafond-horaire');
+} else {
+    $envoye = pieces_envoyer_au_cabinet(dirname($fichier), $ref, $nom, $sujetCabinet, $corpsCabinet, $email)['envoye'];
+}
 
 journal('consultation', ($envoye ? 'ok' : 'echec-mail') . ($suspect ? '-suspect' : ''));
 merci('consultation', ['ref' => $ref, 'prix' => $prix] + ($payer ? ['payer' => $payer] : []));
