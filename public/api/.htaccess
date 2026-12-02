@@ -1,4 +1,4 @@
-# Points d'entrée PHP : contact, saisine, devis, consultation, jeton (anti-robot), depot, depot-admin, pre-entretien, paypal-ipn. Bibliothèques (_*.php) et configuration interdites.
+# Points d'entrée PHP : contact, saisine, devis, consultation, consultation-pieces, jeton (anti-robot), depot, depot-admin, pre-entretien, paypal-ipn. Bibliothèques (_*.php) et configuration interdites.
 <FilesMatch "^(_.*|config.*)\.php$">
   Require all denied
 </FilesMatch>
