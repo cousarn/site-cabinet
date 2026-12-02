@@ -74,16 +74,25 @@ function pieces_lots(array $chemins, int $max = PIECES_MAX_COURRIEL): array {
  * Plafond commun à tous les visiteurs : au plus $max demandes à pièces jointes par heure partent avec leurs pièces.
  * Au-delà, la demande part en texte seul et ses pièces sont reprises par la veille (protection de la boîte du cabinet).
  */
-function pieces_quota_ok(int $max = 6): bool {
+function pieces_quota_ok(int $max = 6, int $maxParVisiteur = 2): bool {
     if (!is_dir(DOSSIER_CACHE)) { @mkdir(DOSSIER_CACHE, 0700, true); }
     $h = @fopen(DOSSIER_CACHE . '/pieces-quota.txt', 'c+');
     if (!$h) { return true; }
     flock($h, LOCK_EX);
     $limite = time() - 3600;
-    $t = array_values(array_filter(array_map('intval', explode("\n", (string)stream_get_contents($h))), fn(int $x): bool => $x > $limite));
-    $ok = count($t) < $max;
-    if ($ok) { $t[] = time(); }
-    ftruncate($h, 0); rewind($h); fwrite($h, implode("\n", $t));
+    // Une ligne par envoi : « horodatage empreinte de l'adresse ». Un même visiteur ne prend pas plus de $maxParVisiteur
+    // des $max places de l'heure : il ne peut pas, à lui seul, retarder les pièces de tous les autres.
+    $moi = substr(hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'cli')), 0, 16);
+    $lignes = []; $miennes = 0;
+    foreach (explode("\n", (string)stream_get_contents($h)) as $l) {
+        $p = explode(' ', trim($l));
+        if ((int)$p[0] <= $limite) { continue; }
+        $lignes[] = (int)$p[0] . ' ' . ($p[1] ?? '');
+        if (($p[1] ?? '') === $moi) { $miennes++; }
+    }
+    $ok = count($lignes) < $max && $miennes < $maxParVisiteur;
+    if ($ok) { $lignes[] = time() . ' ' . $moi; }
+    ftruncate($h, 0); rewind($h); fwrite($h, implode("\n", $lignes));
     flock($h, LOCK_UN); fclose($h);
     return $ok;
 }
@@ -202,8 +211,10 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
     }
     @set_time_limit(300);
     $avant   = pieces_etat_lire($dossier) ?? [];
-    $dernier = (int)($avant['essais'] ?? 0) + 1 >= PIECES_ESSAIS_MAX;
-    $suite   = $dernier ? "c'était le dernier essai automatique : elles sont à récupérer sur le serveur" : "la veille quotidienne tentera de nouveau l'envoi";
+    // Dernier essai automatique : compteur au plafond, ou demande trop ancienne pour être reprise par la veille (quinze jours).
+    $repere  = is_file($dossier . '/demande.txt') ? $dossier . '/demande.txt' : $dossier;
+    $dernier = (int)($avant['essais'] ?? 0) + 1 >= PIECES_ESSAIS_MAX || time() - (int)@filemtime($repere) > 14 * 86400;
+    $suite   = $dernier ? "aucun nouvel essai automatique n'aura lieu : elles sont à récupérer sur le serveur" : "la veille quotidienne tentera de nouveau l'envoi";
     [$lots, $lourdes] = pieces_lots($pieces);
     $n = count($lots);
     $jointes = []; $echecs = [];
@@ -246,6 +257,7 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
 
     // Pièces lourdes : relais vers SharePoint, après les courriels (un relais lent ne retient plus la demande).
     $relais = pieces_relayer($lourdes, $ref, $nom);
+    $okLourdes = false;
     if ($lourdes !== []) {
         $t = '';
         if ($relais['ok'] !== []) {
@@ -255,7 +267,7 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
         if ($relais['ko'] !== []) {
             $t .= '⚠ Pièces trop lourdes pour un courriel, restées sur le serveur ('
                 . (!graph_configure() ? 'le relais SharePoint n\'est pas configuré : elles sont à récupérer sur le serveur'
-                    : ($dernier ? "c'était le dernier essai automatique : elles sont à récupérer sur le serveur" : 'la veille quotidienne tentera de nouveau de les classer dans SharePoint'))
+                    : ($dernier ? "aucun nouvel essai automatique n'aura lieu : elles sont à récupérer sur le serveur" : 'la veille quotidienne tentera de nouveau de les classer dans SharePoint'))
                 . ") :\n  - " . implode("\n  - ", $relais['ko']) . "\nDossier serveur : $dossier\n";
         }
         $okLourdes = envoyer_mail($a, "$sujet — pièces lourdes", "Demande $ref.\n\n" . $t, $repondreA);
@@ -267,17 +279,42 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
     $avant       = pieces_etat_lire($dossier) ?? $avant;
     $traitees    = array_map('basename', $pieces);
     $liste       = fn(string $cle): array => is_array($avant[$cle] ?? null) ? $avant[$cle] : [];
-    pieces_etat_ecrire($dossier, array_merge($avant, [
+    // Un essai n'est décompté que si quelque chose est parti (courriel accepté par mail() ou pièce relayée) : pendant une
+    // panne d'envoi, la demande reste à reprendre par la veille, entière (question comprise) si aucun essai n'a abouti.
+    // « demande_partie » dit si le courriel qui porte la question du client est parti (envoi complet seulement).
+    $parti = $envoye || $okLourdes || $jointes !== [] || $relais['ok'] !== [];
+    pieces_etat_ecrire($dossier, array_merge($avant, $parti ? ['essais' => (int)($avant['essais'] ?? 0) + 1] : [], [
         'ref'            => $ref,
         'date'           => date('c'),
-        'essais'         => (int)($avant['essais'] ?? 0) + 1,
         'jointes'        => array_values(array_unique(array_merge($liste('jointes'), $nomsJointes))),
         'relayees'       => array_values(array_unique(array_merge($liste('relayees'), $relais['ok']))),
         'restantes'      => array_values(array_unique(array_merge(array_diff($liste('restantes'), $traitees), $restantes))),
         'sharepoint_url' => $relais['url'] !== '' ? $relais['url'] : (string)($avant['sharepoint_url'] ?? ''),
-    ]));
+    ], $seulement === null ? ['demande_partie' => $envoye] : []));
     journal('pieces', ($restantes === [] ? 'ok' : 'reste') . ' ' . count($nomsJointes) . '+' . count($relais['ok']) . '/' . count($pieces));
     return ['envoye' => $envoye, 'jointes' => $nomsJointes, 'relayees' => $relais['ok'], 'restantes' => $restantes];
+}
+
+/**
+ * Renvoie au cabinet, en texte seul, le courriel d'une demande dont l'envoi d'origine a été refusé : la demande enregistrée
+ * est reproduite, avec l'adresse des pièces déjà classées dans SharePoint. Note dans l'état que la demande est partie.
+ */
+function pieces_renvoyer_demande(string $dossier, string $ref, array $etat, array $presentes): bool {
+    global $CONFIG;
+    $dem  = pieces_demande($dossier);
+    $nom  = $dem['nom'] !== '' ? $dem['nom'] : 'client non identifié';
+    $spam = pieces_suspecte($dossier);
+    $classees = array_values(array_intersect(is_array($etat['relayees'] ?? null) ? $etat['relayees'] : [], $presentes));
+    $adresse  = is_string($etat['sharepoint_url'] ?? null) ? $etat['sharepoint_url'] : '';
+    $corps = ($spam ? AVERTISSEMENT_SUSPECT : '')
+           . "⚠ Un précédent courriel portant cette demande a été refusé à l'envoi : la demande enregistrée est reproduite ci-dessous.\n"
+           . ($classees !== [] ? "Pièces trop lourdes pour un courriel, classées dans SharePoint :\n  - " . implode("\n  - ", $classees) . "\n" . ($adresse !== '' ? $adresse . "\n" : '') : '')
+           . "Dossier serveur : $dossier\n\n" . mb_substr(trim((string)@file_get_contents($dossier . '/demande.txt')), 0, 14000) . "\n";
+    $parti = envoyer_mail((string)$CONFIG['cabinet_email'],
+        ($spam ? '[SPAM ?] ' : '') . '[SITE] Consultation écrite — ' . ($dem['libelle'] !== '' ? $dem['libelle'] . ' — ' : '') . "$nom ($ref)",
+        $corps, email_valide($dem['email']) ? $dem['email'] : null);
+    if ($parti) { pieces_etat_ecrire($dossier, array_merge(pieces_etat_lire($dossier) ?? $etat, ['demande_partie' => true])); }
+    return $parti;
 }
 
 /**
@@ -294,10 +331,13 @@ function pieces_rattraper(int $joursMax = 15, int $essaisMax = PIECES_ESSAIS_MAX
     $verrou = @fopen($base . '/.pieces-veille.verrou', 'c');
     if ($verrou && !flock($verrou, LOCK_EX | LOCK_NB)) { return ['PIÈCES — une reprise est déjà en cours : rien fait']; }
     $maintenant = time();
-    foreach (@scandir($base) ?: [] as $d) {
-        if (count($points) >= 10) { break; } // le reste à la passe du lendemain
-        if (!preg_match('/^consultation-(\d{6}-[A-Z0-9]{4})$/', $d, $m)) { continue; }
-        $dossier = $base . '/' . $d; $ref = $m[1];
+    // Les consultations réglées (paye.json) passent d'abord, puis les autres, par ordre de référence.
+    $candidates = array_values(array_filter(@scandir($base) ?: [], fn(string $d): bool => (bool)preg_match('/^consultation-\d{6}-[A-Z0-9]{4}$/', $d)));
+    usort($candidates, fn(string $x, string $y): int => [(int)!is_file("$base/$x/paye.json"), $x] <=> [(int)!is_file("$base/$y/paye.json"), $y]);
+    $traitees = 0;
+    foreach ($candidates as $d) {
+        if ($traitees >= 10) { $points[] = 'PIÈCES — dix demandes traitées : le reste à la prochaine passe'; break; }
+        $dossier = $base . '/' . $d; $ref = substr($d, strlen('consultation-'));
         if (!is_dir($dossier)) { continue; }
         $repere = is_file($dossier . '/demande.txt') ? $dossier . '/demande.txt' : $dossier;
         $age = $maintenant - (int)@filemtime($repere);
@@ -306,17 +346,31 @@ function pieces_rattraper(int $joursMax = 15, int $essaisMax = PIECES_ESSAIS_MAX
         if ($presentes === []) { continue; }
         $etat = pieces_etat_lire($dossier);
         $jamais = ($etat === null || !isset($etat['essais'])); // aucun envoi mené à son terme
+        $comptee = false;
         if ($jamais) {
             if ($age < 900) { continue; } // demande en cours d'enregistrement : consultation.php envoie lui-même
             $aEnvoyer = $presentes;
         } else {
+            // Courriel portant la demande refusé à l'envoi (demande_partie = false) : la veille le renvoie d'abord, sans
+            // consommer d'essai ; les pièces suivent ensuite le circuit ordinaire.
+            if (($etat['demande_partie'] ?? true) === false) {
+                $traitees++; $comptee = true;
+                if (!pieces_renvoyer_demande($dossier, $ref, $etat, $presentes)) {
+                    $points[] = "PIÈCES — consultation $ref : le message de la demande est toujours refusé à l'envoi";
+                    continue;
+                }
+                $points[] = "PIÈCES — consultation $ref : message de la demande renvoyé au cabinet";
+            }
             if ((int)$etat['essais'] >= $essaisMax) { continue; }
             $aEnvoyer = array_values(array_intersect(is_array($etat['restantes'] ?? null) ? $etat['restantes'] : [], $presentes));
-            if (!graph_configure()) { // sans relais, une pièce trop lourde pour un courriel ne peut pas partir : inutile de réécrire au cabinet
+            // Sans relais, une pièce trop lourde pour un courriel ne peut pas partir : inutile de réécrire au cabinet une fois le
+            // message « pièces lourdes » parti (essais à 0 = plafond horaire : il ne l'a pas encore reçu).
+            if ((int)$etat['essais'] > 0 && !graph_configure()) {
                 $aEnvoyer = array_values(array_filter($aEnvoyer, fn(string $x): bool => (int)@filesize($dossier . '/' . $x) <= PIECES_MAX_COURRIEL));
             }
         }
         if ($aEnvoyer === []) { continue; }
+        if (!$comptee) { $traitees++; }
         $dem = pieces_demande($dossier);
         $nom = $dem['nom'] !== '' ? $dem['nom'] : 'client non identifié';
         $demande = $jamais ? trim((string)@file_get_contents($dossier . '/demande.txt')) : '';

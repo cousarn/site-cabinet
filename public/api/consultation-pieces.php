@@ -22,10 +22,15 @@ if (!preg_match('/^\d{6}-[A-Z0-9]{4}$/', $ref) || !preg_match('/^[A-Za-z0-9]{8,4
 
 // Le numéro de transaction n'est pas un secret : il réserve l'appel à qui détient le message de paiement (cabinet, client,
 // PayPal). L'appel ne fait que renvoyer les pièces à l'adresse du cabinet. La trace écrite par paypal-ipn.php doit porter
-// un règlement abouti ; une trace du bac à sable PayPal n'est admise qu'en préproduction.
+// un règlement abouti. Une trace du bac à sable PayPal s'obtient sans rien payer, alors que le stockage et la boîte du
+// cabinet sont communs à la préproduction et à la production : elle n'est admise qu'en préproduction et avec la clé de
+// la console d'administration (champ « cle »).
 $trace = json_decode((string)@file_get_contents($dossier . '/paiement-' . $txn . '.json'), true);
 if (!is_array($trace) || ($trace['statut'] ?? '') !== 'Completed') { $refus('refus'); }
-if (!empty($trace['sandbox']) && !str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'preprod.')) { $refus('refus-test'); }
+if (!empty($trace['sandbox'])) {
+    $cle = (string)($CONFIG['depot']['cle_admin'] ?? '');
+    if (!str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'preprod.') || strlen($cle) < 12 || !hash_equals($cle, champ('cle', 200))) { $refus('refus-test'); }
+}
 
 // Un seul renvoi à la fois par demande : le compteur est lu, contrôlé et écrit sous verrou.
 $verrou = @fopen($dossier . '/.pieces-verrou', 'c');

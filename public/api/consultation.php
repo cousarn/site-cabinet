@@ -59,13 +59,18 @@ $perdues = max(0, $recues - count($pieces));
 if ($perdues > 0) {
     $corpsCabinet = "⚠ $perdues pièce(s) jointe(s) par le client n'ont pas été enregistrées (type non admis, poids total supérieur à 20 Mo ou incident de téléversement) : elles sont à lui redemander.\n\n" . $corpsCabinet;
 }
+// Au-delà du nombre de fichiers admis par envoi (max_file_uploads), PHP écarte les suivants sans les signaler.
+$plafondFichiers = (int)ini_get('max_file_uploads');
+if ($plafondFichiers > 0 && $recues >= $plafondFichiers) {
+    $corpsCabinet = "⚠ Le plafond de $plafondFichiers fichiers par envoi est atteint : d'autres pièces ont pu être écartées, à vérifier avec le client.\n\n" . $corpsCabinet;
+}
 // Les pièces partent jointes à ce courriel (_pieces.php). Au-delà du plafond horaire commun à tous les visiteurs, la
 // demande part en texte seul et la veille quotidienne envoie les pièces.
 $sujetCabinet = ($suspect ? '[SPAM ?] ' : '') . "[SITE] Consultation écrite — $libelle — $nom ($ref)";
 if ($pieces !== [] && !pieces_quota_ok()) {
     $envoye = envoyer_mail($CONFIG['cabinet_email'], $sujetCabinet, "⚠ Pièces non jointes : trop de demandes à pièces dans l'heure. Elles restent sur le serveur ; la veille quotidienne les enverra.\n\n" . $corpsCabinet, $email);
     pieces_etat_ecrire(dirname($fichier), ['ref' => $ref, 'date' => date('c'), 'essais' => 0, 'jointes' => [], 'relayees' => [],
-        'restantes' => array_map('basename', pieces_du_dossier(dirname($fichier)))]);
+        'restantes' => array_map('basename', pieces_du_dossier(dirname($fichier))), 'demande_partie' => $envoye]);
     journal('pieces', 'plafond-horaire');
 } else {
     $envoye = pieces_envoyer_au_cabinet(dirname($fichier), $ref, $nom, $sujetCabinet, $corpsCabinet, $email)['envoye'];
