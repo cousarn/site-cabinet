@@ -32,7 +32,8 @@ if (!empty($trace['sandbox'])) {
     if (!str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'preprod.') || strlen($cle) < 12 || !hash_equals($cle, champ('cle', 200))) { $refus('refus-test'); }
 }
 
-// Un seul renvoi à la fois par demande : le compteur est lu, contrôlé et écrit sous verrou.
+// Un seul renvoi à la fois par demande : le compteur est lu, contrôlé et écrit sous verrou. La veille quotidienne prend le
+// même verrou (pieces_rattraper()) : pendant qu'elle traite cette demande, le renvoi à la main est refusé (409).
 $verrou = @fopen($dossier . '/.pieces-verrou', 'c');
 if ($verrou && !flock($verrou, LOCK_EX | LOCK_NB)) {
     journal('consultation-pieces', 'en-cours');
