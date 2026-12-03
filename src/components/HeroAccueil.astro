@@ -10,8 +10,7 @@
 import { Image } from 'astro:assets';
 import { cabinet, anneesExercice, anneesEnLettres } from '../data/cabinet';
 import portrait from '../assets/photos/portrait-arnaud-cousin-2000.webp';
-import couloir from '../assets/photos/couloir-fond-1600x900.webp'; // couloir sans la silhouette (variantes a, b, d)
-import couloirMarche from '../assets/photos/couloir-bandeau-1672x700.webp'; // couloir complet, Me Cousin qui marche (variante c)
+import couloir from '../assets/photos/couloir-fond-1600x900.webp'; // couloir sans personnage (toutes les variantes)
 
 interface Props { variante: 'a' | 'b' | 'c' | 'd' }
 const { variante } = Astro.props;
@@ -20,7 +19,7 @@ const alt = 'Maître Arnaud Cousin, avocat au Barreau de Rennes';
 ---
 <section class={`ha ha--${variante}`}>
   <div class="ha-fond" aria-hidden="true">
-    <Image src={variante === 'c' ? couloirMarche : couloir} alt="" widths={[900, 1300, 1672]} sizes="100vw" quality={55} loading="eager" />
+    <Image src={couloir} alt="" widths={[900, 1300, 1672]} sizes="100vw" quality={55} loading="eager" />
   </div>
   {variante === 'b' && <div class="ha-nom" aria-hidden="true"><span>Arnaud</span><span>Cousin</span></div>}
 
@@ -124,9 +123,9 @@ const alt = 'Maître Arnaud Cousin, avocat au Barreau de Rennes';
 
   /* ---- C : bande verte ------------------------------------------------------------ */
   .ha--c { background: var(--vert); color: var(--sur-vert); border-top: 0; }
-  /* Cadrage décalé vers la silhouette qui marche (partie gauche du couloir) : le fond du couloir, sombre et uniforme, passe derrière le texte ; la porte et le mur clair restent sous le portrait. */
+  /* Cadrage calé à gauche : le mur du couloir, uniforme, passe derrière le texte ; la porte et le mur clair restent sous le portrait. */
   .ha--c .ha-fond img { opacity: .42; filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; object-position: 0% 42%; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 44%, transparent 58%); mask-image: linear-gradient(90deg, #000 0%, #000 44%, transparent 58%); }
-  /* Voile vert dégressif : opaque derrière la colonne de texte (lisibilité), ouvert entre le texte et le portrait, où l'on devine Me Cousin qui marche. */
+  /* Voile vert dégressif : opaque derrière la colonne de texte (lisibilité), ouvert entre le texte et le portrait. */
   .ha--c .ha-fond { z-index: 0; }
   .ha--c::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(17, 53, 47, .82) 0%, rgba(17, 53, 47, .62) 34%, rgba(17, 53, 47, .08) 52%, rgba(17, 53, 47, 0) 58%); pointer-events: none; }
   .ha-c__photo { position: absolute; z-index: 2; top: 0; bottom: 0; right: 0; width: 44%; border-left: 1px solid rgba(202, 171, 127, .55); }

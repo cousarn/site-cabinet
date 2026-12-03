@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
 import Cta from '../components/Cta.astro';
 import { cabinet, anneesExercice, anneesEnLettres } from '../data/cabinet';
-import portrait from '../assets/photos/couloir-portrait-800x1000.webp';
+import portrait from '../assets/photos/portrait-arnaud-cousin-2000.webp'; // photo David Ferrière
 import parlementBandeau from '../assets/photos/parlement-bandeau-1536x640.webp';
 import parlement from '../assets/photos/parlement-1536.webp';
 const n = anneesExercice();
@@ -19,8 +19,8 @@ const n = anneesExercice();
         <div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="/services/rendez-vous" class="btn btn--plein">Prendre rendez-vous</a><a href="/domaines" class="btn btn--contour">Voir les domaines</a></div>
       </div>
       <figure class="figure" style="max-width: 420px; justify-self: center">
-        <span class="cadre"><Image src={portrait} alt="Maître Arnaud Cousin dans le couloir du cabinet, rue du Puits Mauger" widths={[400, 600, 800]} sizes="(max-width: 720px) 90vw, 420px" loading="eager" style="aspect-ratio: 4/5" /></span>
-        <figcaption>Me Arnaud Cousin, avocat au {cabinet.barreau} · Toque {cabinet.toque}</figcaption>
+        <span class="cadre"><Image src={portrait} alt="Maître Arnaud Cousin, avocat au Barreau de Rennes" widths={[400, 600, 840]} sizes="(max-width: 720px) 90vw, 420px" quality={82} loading="eager" /></span>
+        <figcaption>Me Arnaud Cousin, avocat au {cabinet.barreau} · Toque {cabinet.toque} · Photo : David Ferrière</figcaption>
       </figure>
     </div>
   </section>
