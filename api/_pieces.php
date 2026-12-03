@@ -146,12 +146,20 @@ function pieces_demande(string $dossier): array {
     return $d;
 }
 
-/** Demande signalée suspecte à son dépôt ([SPAM ?]) ? Demandes antérieures au champ : même contrôle sur demande.txt. */
+/**
+ * Demande signalée suspecte à son dépôt ([SPAM ?]) ? Demandes antérieures au champ : même contrôle qu'au dépôt, sur le nom
+ * et la question relevés dans demande.txt — ni l'adresse du client ni les noms des pièces, où « www. » n'a rien de suspect.
+ */
 function pieces_suspecte(string $dossier): bool {
     $dossier = rtrim($dossier, '/');
     $j = json_decode((string)@file_get_contents($dossier . '/demande.json'), true);
     if (is_array($j) && array_key_exists('suspect', $j)) { return (bool)$j['suspect']; }
-    return contenu_suspect((string)@file_get_contents($dossier . '/demande.txt'));
+    $txt   = (string)@file_get_contents($dossier . '/demande.txt');
+    $debut = strpos($txt, "\n\nQuestion :\n");
+    $fin   = strrpos($txt, "\n\nPièces : ");
+    if ($debut === false || $fin === false || $fin < $debut) { return contenu_suspect($txt); } // format inattendu : tout le texte
+    $nom = preg_match('/^Nom : (.*)$/m', substr($txt, 0, $debut), $m) ? $m[1] : '';
+    return contenu_suspect($nom, substr($txt, $debut, $fin - $debut));
 }
 
 /**
@@ -281,7 +289,9 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
     $liste       = fn(string $cle): array => is_array($avant[$cle] ?? null) ? $avant[$cle] : [];
     // Un essai n'est décompté que si quelque chose est parti (courriel accepté par mail() ou pièce relayée) : pendant une
     // panne d'envoi, la demande reste à reprendre par la veille, entière (question comprise) si aucun essai n'a abouti.
-    // « demande_partie » dit si le courriel qui porte la question du client est parti (envoi complet seulement).
+    // « demande_partie » dit si le courriel qui porte la question du client est parti (envoi complet seulement). Il repasse
+    // à faux quand une pièce vient d'être classée dans SharePoint sans que le message « — pièces lourdes », qui donne
+    // l'adresse de son dossier, soit parti : la veille renvoie alors la demande, qui rappelle cette adresse.
     $parti = $envoye || $okLourdes || $jointes !== [] || $relais['ok'] !== [];
     pieces_etat_ecrire($dossier, array_merge($avant, $parti ? ['essais' => (int)($avant['essais'] ?? 0) + 1] : [], [
         'ref'            => $ref,
@@ -290,14 +300,16 @@ function pieces_envoyer_au_cabinet(string $dossier, string $ref, string $nom, st
         'relayees'       => array_values(array_unique(array_merge($liste('relayees'), $relais['ok']))),
         'restantes'      => array_values(array_unique(array_merge(array_diff($liste('restantes'), $traitees), $restantes))),
         'sharepoint_url' => $relais['url'] !== '' ? $relais['url'] : (string)($avant['sharepoint_url'] ?? ''),
-    ], $seulement === null ? ['demande_partie' => $envoye] : []));
+    ], $seulement === null ? ['demande_partie' => $envoye] : [],
+       ($relais['ok'] !== [] && !$okLourdes) ? ['demande_partie' => false] : []));
     journal('pieces', ($restantes === [] ? 'ok' : 'reste') . ' ' . count($nomsJointes) . '+' . count($relais['ok']) . '/' . count($pieces));
     return ['envoye' => $envoye, 'jointes' => $nomsJointes, 'relayees' => $relais['ok'], 'restantes' => $restantes];
 }
 
 /**
- * Renvoie au cabinet, en texte seul, le courriel d'une demande dont l'envoi d'origine a été refusé : la demande enregistrée
- * est reproduite, avec l'adresse des pièces déjà classées dans SharePoint. Note dans l'état que la demande est partie.
+ * Renvoie au cabinet, en texte seul, le courriel d'une demande dont l'envoi d'origine a été refusé, ou dont le message
+ * « — pièces lourdes » a été refusé après le classement des pièces : la demande enregistrée est reproduite, avec l'adresse
+ * des pièces déjà classées dans SharePoint. Note dans l'état que la demande est partie.
  */
 function pieces_renvoyer_demande(string $dossier, string $ref, array $etat, array $presentes): bool {
     global $CONFIG;
@@ -307,7 +319,7 @@ function pieces_renvoyer_demande(string $dossier, string $ref, array $etat, arra
     $classees = array_values(array_intersect(is_array($etat['relayees'] ?? null) ? $etat['relayees'] : [], $presentes));
     $adresse  = is_string($etat['sharepoint_url'] ?? null) ? $etat['sharepoint_url'] : '';
     $corps = ($spam ? AVERTISSEMENT_SUSPECT : '')
-           . "⚠ Un précédent courriel portant cette demande a été refusé à l'envoi : la demande enregistrée est reproduite ci-dessous.\n"
+           . "⚠ Un précédent courriel de cette demande a été refusé à l'envoi : la demande enregistrée est reproduite ci-dessous.\n"
            . ($classees !== [] ? "Pièces trop lourdes pour un courriel, classées dans SharePoint :\n  - " . implode("\n  - ", $classees) . "\n" . ($adresse !== '' ? $adresse . "\n" : '') : '')
            . "Dossier serveur : $dossier\n\n" . mb_substr(trim((string)@file_get_contents($dossier . '/demande.txt')), 0, 14000) . "\n";
     $parti = envoyer_mail((string)$CONFIG['cabinet_email'],
@@ -331,11 +343,20 @@ function pieces_rattraper(int $joursMax = 15, int $essaisMax = PIECES_ESSAIS_MAX
     $verrou = @fopen($base . '/.pieces-veille.verrou', 'c');
     if ($verrou && !flock($verrou, LOCK_EX | LOCK_NB)) { return ['PIÈCES — une reprise est déjà en cours : rien fait']; }
     $maintenant = time();
-    // Les consultations réglées (paye.json) passent d'abord, puis les autres, par ordre de référence.
+    // Les consultations réglées (paye.json) passent d'abord, puis les autres, par ordre de référence. Un paye.json du bac à
+    // sable PayPal (essai en préproduction, dont le stockage est celui de la production) ne vaut pas règlement.
     $candidates = array_values(array_filter(@scandir($base) ?: [], fn(string $d): bool => (bool)preg_match('/^consultation-\d{6}-[A-Z0-9]{4}$/', $d)));
-    usort($candidates, fn(string $x, string $y): int => [(int)!is_file("$base/$x/paye.json"), $x] <=> [(int)!is_file("$base/$y/paye.json"), $y]);
+    $nonReglee = [];
+    foreach ($candidates as $c) {
+        $p = json_decode((string)@file_get_contents("$base/$c/paye.json"), true);
+        $nonReglee[$c] = (int)!(is_array($p) && empty($p['sandbox']));
+    }
+    usort($candidates, fn(string $x, string $y): int => [$nonReglee[$x], $x] <=> [$nonReglee[$y], $y]);
     $traitees = 0;
+    $verrouDemande = null;
     foreach ($candidates as $d) {
+        if (is_resource($verrouDemande)) { fclose($verrouDemande); } // libère la demande précédente
+        $verrouDemande = null;
         if ($traitees >= 10) { $points[] = 'PIÈCES — dix demandes traitées : le reste à la prochaine passe'; break; }
         $dossier = $base . '/' . $d; $ref = substr($d, strlen('consultation-'));
         if (!is_dir($dossier)) { continue; }
@@ -344,6 +365,13 @@ function pieces_rattraper(int $joursMax = 15, int $essaisMax = PIECES_ESSAIS_MAX
         if ($age > $joursMax * 86400) { continue; }
         $presentes = array_map('basename', pieces_du_dossier($dossier));
         if ($presentes === []) { continue; }
+        // Même verrou que le renvoi à la main (consultation-pieces.php) : s'il tourne, la demande attend la passe suivante,
+        // et l'état est lu sous verrou. Sans cela, les mêmes pièces pouvaient partir deux fois au cabinet.
+        $verrouDemande = @fopen($dossier . '/.pieces-verrou', 'c');
+        if ($verrouDemande && !flock($verrouDemande, LOCK_EX | LOCK_NB)) {
+            $points[] = "PIÈCES — consultation $ref : un renvoi à la main est en cours, reprise à la prochaine passe";
+            continue;
+        }
         $etat = pieces_etat_lire($dossier);
         $jamais = ($etat === null || !isset($etat['essais'])); // aucun envoi mené à son terme
         $comptee = false;
@@ -386,5 +414,6 @@ function pieces_rattraper(int $joursMax = 15, int $essaisMax = PIECES_ESSAIS_MAX
         $points[] = "PIÈCES — consultation $ref : " . count($r['jointes']) . ' jointe(s) par courriel, ' . count($r['relayees']) . ' classée(s) dans SharePoint, '
                   . count($r['restantes']) . ' restée(s) sur le serveur';
     }
+    if (is_resource($verrouDemande)) { fclose($verrouDemande); }
     return $points;
 }
