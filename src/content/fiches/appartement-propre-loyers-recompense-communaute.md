@@ -5,6 +5,7 @@ description: "Cass. 1re civ., 9 sept. 2026 : l’époux qui rembourse avec ses 
 date: 2026-12-15
 domaine: separation-divorce
 type: billet
+image: cour-de-cassation
 lecture: "11 min"
 ---
 

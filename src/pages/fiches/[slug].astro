@@ -5,12 +5,24 @@ import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import { cabinet } from '../../data/cabinet';
 import parlement from '../../assets/photos/parlement-bandeau-1536x640.webp';
+import courDeCassation from '../../assets/photos/cour-de-cassation-entree-bandeau-1536x640.webp';
 
 export async function getStaticPaths() {
   const fiches = await getCollection('fiches', (f) => !f.data.draft);
   return fiches.map((f) => ({ params: { slug: f.id }, props: { f } }));
 }
 const { f } = Astro.props;
+
+// Bandeau en tête de la fiche (champ « image » du frontmatter) ; une photo sous licence libre porte son crédit (HTML).
+const bandeaux = {
+  parlement: { src: parlement, alt: 'Parlement de Bretagne, siège de la cour d’appel de Rennes', credit: null },
+  'cour-de-cassation': {
+    src: courDeCassation,
+    alt: 'Entrée de la Cour de cassation, galerie des prisonniers du Palais de justice de Paris',
+    credit: 'Photo <a href="https://commons.wikimedia.org/wiki/File:Cour_de_Cassation,_entr%C3%A9e_par_le_Palais_de_Justice.JPG" rel="noopener">Tiraden</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener">CC BY-SA 4.0</a>, via Wikimedia Commons, recadrée',
+  },
+};
+const bandeau = bandeaux[f.data.image];
 const { Content, headings } = await render(f);
 const fmt = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -64,7 +76,7 @@ const jsonLd = {
         )}
       </aside>
       <div class="prose">
-        <figure class="figure" style="margin: 0 0 32px"><span class="cadre"><Image src={parlement} alt="Parlement de Bretagne, siège de la cour d’appel de Rennes" widths={[600, 900, 1536]} sizes="(max-width: 900px) 90vw, 760px" loading="eager" style="aspect-ratio: 12/5" /></span></figure>
+        <figure class="figure" style="margin: 0 0 32px"><span class="cadre"><Image src={bandeau.src} alt={bandeau.alt} widths={[600, 900, 1536]} sizes="(max-width: 900px) 90vw, 760px" loading="eager" style="aspect-ratio: 12/5" /></span>{bandeau.credit && <figcaption style="font-size: 12px; text-align: right" set:html={bandeau.credit} />}</figure>
         <Content />
         <p class="muet" style="font-size: 13px; border-top: 1px solid var(--ligne); padding-top: 16px; margin-top: 40px">Publié le {fmt(f.data.date)}{f.data.updated ? `, mis à jour le ${fmt(f.data.updated)}` : ''}. Textes en vigueur à cette date.</p>
       </div>

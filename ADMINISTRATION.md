@@ -70,6 +70,7 @@ Règle de dépendance : une donnée affichée à plusieurs endroits vit dans `sr
    domaine: successions        # successions | separation-divorce | droit-du-travail | procedure-appel | cabinet
    type: fiche                 # fiche | simulateur | checklist | billet
    lecture: "7 min"
+   image: parlement            # parlement (défaut) | cour-de-cassation (billet sur un arrêt de la Cour de cassation ; photo Tiraden, CC BY-SA 4.0, crédit affiché sous l'image)
    ---
    ```
 2. Corps en Markdown : intertitres `##`, un encadré « Le réflexe » en fin de fiche (`<div class="encadre">…</div>`), un paragraphe *Sources* en italique.

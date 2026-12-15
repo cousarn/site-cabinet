@@ -14,6 +14,7 @@ const fiches = defineCollection({
     type: z.enum(['fiche', 'simulateur', 'checklist', 'billet']).default('fiche'),
     lecture: z.string().optional(), // « 6 min »
     draft: z.boolean().default(false),
+    image: z.enum(['parlement', 'cour-de-cassation']).default('parlement'), // bandeau en tête de la fiche
   }),
 });
 

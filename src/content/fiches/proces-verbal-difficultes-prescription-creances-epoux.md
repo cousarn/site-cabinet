@@ -5,6 +5,7 @@ description: "Cass. 1re civ., 18 nov. 2026 : le procès-verbal du notaire dési
 date: 2026-12-15
 domaine: separation-divorce
 type: billet
+image: cour-de-cassation
 lecture: "12 min"
 ---
 
