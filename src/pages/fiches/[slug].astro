@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
-import { cabinet } from '../../data/cabinet';
+import { bookings, cabinet } from '../../data/cabinet';
 import parlement from '../../assets/photos/parlement-bandeau-1536x640.webp';
 import courDeCassation from '../../assets/photos/cour-de-cassation-entree-bandeau-1536x640.webp';
 
@@ -32,13 +32,20 @@ const titrePage = `${base} | Arnaud Cousin`.length <= 65 ? `${base} | Arnaud Cou
 
 // Lien vers la page du domaine (aucune page pour « cabinet »).
 const libellesDomaine: Record<string, string> = {
-  successions: 'Successions',
-  'separation-divorce': 'Séparation & divorce',
+  successions: 'Droit des successions à Rennes',
+  'separation-divorce': 'Divorce et séparation à Rennes',
+  'droit-de-la-famille': 'Droit de la famille à Rennes',
   'droit-du-travail': 'Droit du travail',
   'procedure-appel': 'Procédure & appel',
 };
 const libelleDomaine = libellesDomaine[f.data.domaine];
 const lienDomaine = libelleDomaine ? `/domaines/${f.data.domaine}` : null;
+const questions: Record<string, string> = {
+  successions: 'Une succession à débloquer ?',
+  'separation-divorce': 'Comment préparer votre séparation ?',
+  'droit-de-la-famille': 'Besoin de revoir l’organisation familiale ?',
+};
+const question = questions[f.data.domaine];
 
 // « À lire aussi » : trois fiches au plus du même domaine, prises à la suite de la fiche courante
 // dans l'ordre chronologique inverse (liste circulaire), pour que chaque fiche soit citée par d'autres.
@@ -82,8 +89,11 @@ const jsonLd = {
       </div>
     </div>
   </article>
+  <Cta titre={question ?? 'Votre situation ressemble à celle-ci ?'} texte={`Me Arnaud Cousin vous reçoit à Rennes, en visio ou par téléphone. Première consultation au tarif de ${bookings.prix}.`}>
+    {lienDomaine && <p slot="domaine"><a href={lienDomaine}>{libelleDomaine} · Comment le cabinet intervient</a></p>}
+  </Cta>
   {voisines.length > 0 && (
-    <section class="section" style="padding-top: 0">
+    <section class="section">
       <div class="conteneur pile" style="gap: 20px">
         <h2 style="font-size: 26px">À lire aussi</h2>
         <div class="grille grille--3" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))">
@@ -94,11 +104,9 @@ const jsonLd = {
             </a>
           ))}
         </div>
-        {lienDomaine && <p><a href={lienDomaine} class="lien">Tout le domaine «&nbsp;{libelleDomaine}&nbsp;»</a></p>}
       </div>
     </section>
   )}
-  <Cta titre="Votre situation ressemble à celle-ci ?" texte="Une consultation écrite en ligne répond à une question précise sous cinq jours ; un rendez-vous au cabinet, en visio ou par téléphone permet d’aller plus loin." />
 </Base>
 
 <style is:global>

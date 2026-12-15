@@ -1,49 +1,58 @@
 ---
-title: "Avocat successions et indivision à Rennes | Arnaud Cousin"
-h1: "Avocat en successions, partages et indivision à Rennes"
-description: "Succession bloquée, sortie contentieuse d’indivision, conflit d’associés de SCI familiale, testament contesté : partage judiciaire, licitation, recel. Avocat à Rennes."
-accroche: "Succession bloquée, héritier qui ne répond plus, testament contesté, assurance-vie qui vide la masse : quand le notaire ne peut plus avancer seul, il faut un partenaire judiciaire."
+title: "Avocat en droit des successions à Rennes | Arnaud Cousin"
+h1: "Avocat en droit des successions à Rennes"
+updated: 2026-12-15
+description: "Succession bloquée chez le notaire, maison en indivision ou testament contesté ? À Rennes, Me Arnaud Cousin vous accompagne du premier désaccord au partage."
+accroche: "Votre frère veut garder la maison familiale. Vous accepteriez de lui céder votre part, mais à quel prix ? Maître Arnaud Cousin vérifie les comptes avec vous et défend vos intérêts auprès du notaire et, si nécessaire, devant le tribunal."
 image: parlement
-ordre: 2
+ordre: 0
 situations:
-  - titre: "Sortie contentieuse d’indivision"
-    texte: "Nul ne peut être contraint de demeurer dans l’indivision (art. 815 C. civ.). Indivision successorale, post-communautaire, entre concubins ou entre associés d’une acquisition commune : à défaut d’accord, le cabinet assigne en partage, fait autoriser la vente malgré un minoritaire ou ordonner la licitation, règle les comptes d’indivision (indemnité d’occupation, dépenses de conservation). Une activité centrale du cabinet — et souvent, une mise en demeure chiffrée suffit."
-  - titre: "Conflits d’associés de SCI familiales"
-    texte: "La SCI créée pour transmettre devient le lieu du blocage : gérant qui ne rend pas de comptes, assemblées fantômes, associé minoritaire tenu à l’écart, parts héritées en indivision, retrait ou dissolution refusés. Le cabinet obtient communication des comptes, fait désigner un administrateur provisoire ou un mandataire ad hoc, agit en révocation du gérant, en retrait d’associé ou en dissolution pour mésentente (art. 1844-7 C. civ.)."
-  - titre: "Testament, donations, réserve"
-    texte: "Réduction des libéralités excessives, rapport des donations, nullité d’un testament, recel successoral : la part de chacun se calcule avant de se discuter."
+  - titre: "Succession bloquée chez le notaire"
+    texte: "Un héritier ne répond plus ou refuse de signer le projet de partage. Le cabinet reprend les échanges avec l’étude pour cerner ce qui fait obstacle à la signature et formuler une proposition précise."
+  - titre: "Sortie d’indivision amiable ou judiciaire"
+    texte: "L’un des héritiers occupe seul la maison, un autre paie les travaux. À qui revient quoi ? Le cabinet examine les dépenses de conservation et l’éventuelle indemnité d’occupation avant de chiffrer un rachat de part ou d’envisager la vente."
+  - titre: "Testament et donations"
+    texte: "Une donation ancienne a-t-elle été prise en compte ? Le cabinet vérifie les droits réservés aux héritiers, le rapport des donations et leur éventuelle réduction. Il examine les motifs de contestation d’un testament."
+  - titre: "Recel successoral"
+    texte: "Des retraits restent inexpliqués sur les comptes du défunt. Le cabinet rapproche les relevés des justificatifs disponibles, recherche à qui les fonds ont profité et apprécie les preuves d’une éventuelle dissimulation."
+  - titre: "Conflits d’associés de SCI familiale"
+    texte: "Vous héritez de parts et le gérant refuse de communiquer les comptes. Le cabinet étudie les statuts, les conditions d’un retrait ou d’une révocation et, si la mésentente paralyse la société, la possibilité d’en demander la dissolution."
   - titre: "Assurance-vie"
-    texte: "Primes manifestement exagérées, requalification en donation, bénéficiaire désigné à la dernière heure : l’assurance-vie n’échappe pas toujours à la succession."
+    texte: "Un proche a changé de bénéficiaire peu avant son décès ou versé une part importante de ses économies. Le cabinet étudie les circonstances de la désignation, le caractère éventuellement exagéré des primes et la possibilité d’une requalification en donation."
   - titre: "Salaire différé agricole"
-    texte: "Les enfants qui ont travaillé sans rémunération sur l’exploitation familiale disposent d’une créance souvent ignorée au moment du partage."
+    texte: "Vous avez travaillé sans salaire sur l’exploitation de vos parents. Le cabinet vérifie si vous pouvez réclamer un salaire différé, pour quelles années et avec quelles preuves."
   - titre: "Liquidation du régime matrimonial"
-    texte: "Divorce, séparation de concubins ou de pacsés, succession : le partage est une matière de chiffres et de procédure. Au cœur de l’activité du cabinet depuis vingt-six ans — pour les parties comme pour les notaires."
-  - titre: "Conjoint survivant, envoi en possession"
-    texte: "Droits du conjoint, usufruit, droit viager au logement, envoi en possession du légataire universel : sécuriser la situation avant qu’elle ne se fige."
+    texte: "Quand le défunt était marié, quels biens appartiennent déjà au conjoint survivant ? Le cabinet distingue les comptes du mariage de ceux de la succession. Il intervient aussi pour les partages après un divorce ou la séparation de partenaires de PACS ou de concubins."
+  - titre: "Conjoint survivant et légataires"
+    texte: "Pouvez-vous rester dans le logement familial ? Comment obtenir le bien que le défunt vous a légué ? Le cabinet examine l’usufruit, le droit viager au logement, la délivrance du legs et, pour le légataire universel, l’envoi en possession."
 methode:
-  - titre: "Chiffrer d’abord"
-    texte: "Le cabinet produit sa propre liquidation plutôt que de commenter celle de l’adversaire, avec l’appui de notaires, experts-comptables et fiscalistes."
-  - titre: "Négocier ferme"
-    texte: "Une mise en demeure chiffrée et argumentée débloque plus d’un dossier. L’honoraire de transaction valorise cet accord."
-  - titre: "Assigner si nécessaire"
-    texte: "Assignation en partage, désignation d’un notaire commis, incidents de mise en état, homologation ou licitation : jusqu’à la cour d’appel, avec la même personne du début à la fin."
+  - titre: "Préparer le premier rendez-vous à Rennes"
+    texte: "Apportez le dernier courrier du notaire, le projet de partage s’il existe et les échanges qui expliquent le désaccord. Si la valeur d’un bien est discutée, joignez les estimations datées. Signalez toute convocation ou assignation dès la prise de rendez-vous."
+  - titre: "Comparer deux projets de partage"
+    texte: "Pour une maison à Rennes, combien vous reviendrait-il si un héritier la gardait ? Et si vous la vendiez ensemble ? Le cabinet établit ses propres comptes et compare les deux hypothèses, avec l’appui de notaires, d’experts-comptables ou de fiscalistes si nécessaire."
+  - titre: "Négocier avec les autres héritiers"
+    texte: "Le notaire prépare l’acte de partage. Votre avocat défend votre position, explique à l’étude les corrections demandées et négocie avec les autres héritiers ou leurs conseils. Une mise en demeure chiffrée peut permettre de reprendre la discussion."
+  - titre: "Demander un partage judiciaire"
+    texte: "À défaut d’accord, le cabinet prépare l’assignation en partage ou votre défense. Maître Arnaud Cousin suit les opérations devant le notaire désigné par le juge et porte les désaccords qui subsistent devant le tribunal puis, s’il y a lieu, devant la cour d’appel."
 encadre:
-  titre: "Notaires : un dossier qui n’avance plus ?"
-  texte: "Le cabinet remet le dossier sur la voie de l’accord : il reçoit la partie qui veut avancer, rouvre la discussion et, si besoin, apporte l’appui du judiciaire — assignation en partage, désignation de votre étude comme notaire commis — pour revenir ensuite sur le chemin amiable et parachever, entre vos mains, un règlement conventionnel. Sans empiéter sur votre rôle."
+  titre: "Notaires, un dossier n’avance plus ?"
+  texte: "Le cabinet reçoit l’héritier qui souhaite avancer et reprend avec vous les points litigieux. Si la saisine du tribunal s’impose, il peut demander la désignation de votre étude pour les opérations de partage."
   lien: "/notaires-confreres#partage"
   libelle: "Saisir le cabinet"
 faq:
-  - q: "Combien de temps dure un partage judiciaire ?"
-    r: "<p>De dix-huit mois à plusieurs années selon la complexité et l’attitude des indivisaires. La phase amiable, même tardive, reste ouverte à tout moment et le cabinet la recherche systématiquement.</p>"
-  - q: "Peut-on vendre un bien indivis si un héritier s’y oppose ?"
-    r: "<p>Oui, sous conditions : la vente peut être autorisée à la majorité des deux tiers (art. 815-5-1 C. civ.) ou ordonnée par le tribunal lorsque le refus met en péril l’intérêt commun (art. 815-5). À défaut, la licitation intervient dans le cadre du partage judiciaire.</p>"
-  - q: "L’aide juridictionnelle est-elle possible en matière de succession ?"
-    r: "<p>Le cabinet n’intervient pas à l’aide juridictionnelle en matière de succession. Une assurance de protection juridique peut en revanche prendre en charge une partie des frais : on vérifie avec vous.</p>"
-  - q: "Quel tribunal est compétent pour une succession à Rennes ou en Bretagne ?"
-    r: "<p>Le tribunal judiciaire du lieu d’ouverture de la succession, c’est-à-dire du dernier domicile du défunt : Rennes, Saint-Malo, Saint-Brieuc, Nantes, Lorient, Vannes, Quimper ou Brest selon les cas. L’appel relève de la cour d’appel de Rennes pour toute la Bretagne et la Loire-Atlantique. Le cabinet plaide devant toutes ces juridictions et, au-delà, dans toute la France. Le moteur du cabinet donne le tribunal compétent pour chaque commune de France : <a href=\"/competence-territoriale\">de quel tribunal dépend votre commune ?</a></p>"
+  - q: "Quand consulter un avocat si le notaire s’occupe déjà de la succession ?"
+    r: '<p>Vous pouvez faire examiner un projet avant de le signer, même si personne n’envisage encore de procès. Repérez la ligne du décompte qui vous surprend ou la dépense qui vous semble oubliée. Ces éléments permettent de préparer les questions à poser au notaire.</p>'
+  - q: "Quel tribunal saisir pour le partage d’une succession à Rennes ?"
+    r: '<p>Si le défunt avait son dernier domicile à Rennes, le partage de sa succession relève en principe du tribunal judiciaire de Rennes, même si la maison familiale se trouve à Saint-Malo. Pour un autre domicile en France, vous pouvez <a href="/competence-territoriale">rechercher le tribunal par commune</a>.</p><p><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006430690">Article 720 du Code civil</a> et <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006165529">articles 840 à 842 du Code civil</a>.</p>'
+  - q: "Peut-on vendre un bien indivis si un héritier s’y oppose ?"
+    r: '<p>Détenir au moins les deux tiers des droits indivis ne suffit pas à imposer la vente. Sous certaines conditions, cette majorité permet d’engager une procédure devant notaire puis de demander au tribunal d’autoriser la vente aux enchères, appelée licitation. Une autre voie existe si le refus met en péril l’intérêt commun.</p><p><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039367468/">Article 815-5-1 du Code civil</a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006433219">article 815-5 du Code civil</a>.</p>'
+  - q: "Combien de temps dure un partage judiciaire ?"
+    r: '<p>Le cabinet observe des durées de dix-huit mois à plusieurs années, selon les biens à évaluer, les comptes à reconstituer et les désaccords à trancher. Un accord amiable reste envisageable en cours de procédure.</p>'
   - q: "Que change la réforme du partage judiciaire au 1er janvier 2027 ?"
-    r: "<p>Avocat obligatoire à toutes les étapes, y compris devant le notaire ; juge commis et notaire commis désignés dès le début ; contestations à former dans les quatre mois à peine d’irrecevabilité. Le cabinet en a publié une <a href=\"/fiches/reforme-partage-judiciaire-2027\">analyse complète</a>.</p>"
+    r: '<p>Pour les procédures soumises à la réforme, la représentation par avocat est obligatoire jusqu’à la décision du tribunal qui met fin à l’instance, y compris devant le notaire commis. Certaines demandes doivent être présentées au juge commis dans un délai de quatre mois. Pour les affaires déjà engagées, des règles transitoires s’appliquent.</p><p>Consultez <a href="/fiches/reforme-partage-judiciaire-2027">l’analyse du cabinet</a> et le <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054999146">décret du 18 octobre 2026</a>.</p>'
   - q: "Combien coûte un avocat pour une succession ?"
-    r: "<p>Première consultation d’une heure à tarif fixe, puis convention d’honoraires écrite : au temps passé pour les dossiers contentieux, avec un budget prévisionnel par étape, ou au forfait pour les actes simples. Les frais de notaire et d’expertise s’y ajoutent et se partagent en principe entre copartageants. Voir la page <a href=\"/honoraires\">Honoraires</a>.</p>"
+    r: '<p>La première consultation est à tarif fixe. Pour la suite, une convention écrite précise les honoraires, au temps passé pour un partage contentieux avec un budget prévisionnel par étape, ou au forfait pour certains actes. Les frais de notaire et d’expertise sont distincts. Consultez la <a href="/honoraires">grille des honoraires du cabinet</a>.</p>'
+  - q: "Le cabinet accepte-t-il l’aide juridictionnelle en matière de succession ?"
+    r: '<p>Le cabinet n’intervient pas à l’aide juridictionnelle en matière de succession. Si vous avez souscrit une assurance de protection juridique, apportez le contrat pour que nous vérifiions ensemble la prise en charge éventuelle des frais.</p>'
 fiches: ["reforme-partage-judiciaire-2027", "partage-judiciaire-articles-1359-1380-cpc", "estimation-biens-partage-succession-indivision", "sortie-indivision-loi-2026", "indivision-bloquee", "recel-successoral", "delivrance-legs", "salaire-differe-agricole"]
 ---

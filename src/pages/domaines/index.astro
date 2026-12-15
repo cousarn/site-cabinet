@@ -4,8 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Icone from '../../components/Icone.astro';
 import Cta from '../../components/Cta.astro';
+import { navigation } from '../../data/cabinet';
 const domaines = (await getCollection('domaines')).sort((a, b) => a.data.ordre - b.data.ordre);
-const icones: Record<string, any> = { 'separation-divorce': 'famille', successions: 'succession', 'droit-du-travail': 'travail', 'procedure-appel': 'procedure' };
 ---
 <Base title="Domaines d’intervention — avocat à Rennes | Arnaud Cousin" description="Famille, successions, sortie d’indivision et SCI familiales, droit du travail, procédure civile et appel, médiation : les domaines du cabinet à Rennes." fil={[{ label: 'Domaines', href: '/domaines' }]}>
   <Hero variante="clair" surtitre="Domaines d’intervention" titre="Contentieux des familles et du patrimoine familial, conflits du travail, droit civil" chapo="En demande comme en défense, pour les particuliers, les familles et les chefs d’entreprise, devant les juridictions de toute la France. Votre situation n’entre dans aucune case ? Décrivez-la : vous orienter fait partie du conseil." image="parlement" />
@@ -13,13 +13,13 @@ const icones: Record<string, any> = { 'separation-divorce': 'famille', successio
     <div class="conteneur grille grille--2">
       {domaines.map((d) => (
         <a href={`/domaines/${d.id}`} class="carte carte--lien">
-          <span class="carte__icone"><Icone nom={icones[d.id]} /></span>
+          <span class="carte__icone"><Icone nom={navigation.domaines.find((e) => e.href === `/domaines/${d.id}`)?.icone ?? 'livre'} /></span>
           <h3>{d.data.h1.replace(/^Avocat en /, '').replace(/ à Rennes$/, '').replace(/^./, (c) => c.toUpperCase())}</h3>
           <p class="muet" style="font-size: 15px">{d.data.accroche}</p>
           <span class="lien" style="margin-top: auto">Découvrir</span>
         </a>
       ))}
-      <a href="/reglement-amiable" class="carte carte--lien" style="grid-column: 1 / -1">
+      <a href="/reglement-amiable" class="carte carte--lien">
         <span class="carte__icone"><Icone nom="amiable" /></span>
         <h3>Règlement amiable &amp; médiation</h3>
         <p class="muet" style="font-size: 15px">Médiation, conciliation, procédure participative : le cabinet vous accompagne avant, pendant et après — préparation, séances, rédaction et exécution de l’accord. Pour ne pas y aller seul, et ne pas signer n’importe quoi.</p>

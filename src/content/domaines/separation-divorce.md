@@ -1,45 +1,50 @@
 ---
-title: "Avocat divorce et séparation à Rennes | Arnaud Cousin"
+title: "Avocat divorce à Rennes – amiable ou judiciaire | Arnaud Cousin"
 h1: "Avocat en divorce et séparation à Rennes"
-description: "Divorce amiable ou contentieux, pension, prestation compensatoire, résidence des enfants, liquidation du régime matrimonial. Avocat à Rennes depuis 2000."
-accroche: "Vous vous séparez et vous voulez que vos enfants soient préservés, vos droits respectés, et que ce que vous avez construit ne se perde pas dans la procédure."
+description: "Divorce amiable ou judiciaire à Rennes. Me Arnaud Cousin vous accompagne pour le logement, les enfants, la prestation compensatoire et le partage des biens."
+updated: 2026-12-15
+accroche: "Vous êtes d’accord pour divorcer, mais qui gardera le logement et qui remboursera le prêt pendant la procédure ? À Rennes, Me Arnaud Cousin vous aide à comparer les solutions et à chiffrer leurs conséquences avant de vous engager."
 image: couloir
 ordre: 1
 situations:
-  - titre: "Divorce et conséquences"
-    texte: "Divorce et ses conséquences — pension, prestation compensatoire, logement, dettes, enfants —, séparation des concubins et des pacsés. Forfaits pour les séparations simples ; pratique principale des séparations patrimoniales complexes : chefs d’entreprise, professions libérales, conjoint associé, immobilier."
-  - titre: "Enfants"
-    texte: "Résidence, droit de visite et d’hébergement, autorité parentale, contribution à l’entretien et à l’éducation : l’intérêt de l’enfant d’abord, vos droits de parent ensuite — les deux ensemble, le plus souvent."
-  - titre: "Prestation compensatoire"
-    texte: "Capital ou rente, barèmes indicatifs et réalité du dossier : la prestation compensatoire se calcule, se négocie et se plaide."
-  - titre: "Liquidation du régime matrimonial"
-    texte: "Communauté, participation aux acquêts, séparation de biens, pacs ou concubinage : récompenses, créances entre époux, indivision post-communautaire et sortie contentieuse de l’indivision (partage, licitation, indemnité d’occupation). Une liquidation se gagne sur les chiffres."
-  - titre: "Violences et urgence"
-    texte: "Ordonnance de protection, mesures urgentes, résidence séparée : certaines situations ne peuvent pas attendre l’audience ordinaire."
-  - titre: "Après le jugement"
-    texte: "Révision de pension, modification de la résidence, exécution forcée, recouvrement des impayés : le divorce prononcé n’est pas toujours la fin de l’histoire."
+  - titre: "Le logement et le crédit"
+    texte: "Qui peut rester dans les lieux pendant la procédure ? Le cabinet distingue l’occupation du logement, le règlement des mensualités et les comptes à faire entre époux au moment du partage."
+  - titre: "La prestation compensatoire"
+    texte: "Une carrière interrompue pour élever les enfants, une retraite réduite, des revenus qui vont évoluer… Me Cousin étudie les conséquences du divorce pour chaque époux et discute le montant et la forme de la prestation, en capital ou, dans certains cas, en rente."
+  - titre: "La liquidation du régime matrimonial"
+    texte: "Qui a financé l’apport initial, les travaux ou le remboursement anticipé du prêt ? Le cabinet vérifie les récompenses et les créances entre époux selon votre régime matrimonial, qu’il s’agisse de communauté, de séparation de biens ou de participation aux acquêts."
+  - titre: "L’entreprise et les parts sociales"
+    texte: "Chef d’entreprise, professionnel libéral ou conjoint associé, vous avez besoin de savoir ce qui entre dans le partage. Le cabinet examine les statuts, les comptes et les évaluations avec les professionnels du chiffre et le notaire."
+  - titre: "Les violences et les mesures urgentes"
+    texte: "En cas de violences conjugales, Me Cousin examine en priorité les mesures de protection à demander pour vous et vos enfants, notamment l’ordonnance de protection et l’organisation d’une résidence séparée."
+  - titre: "L’indivision après la séparation"
+    texte: "Après un divorce, une rupture de pacs ou de concubinage, un désaccord sur la valeur du bien peut bloquer la vente. Le cabinet étudie le rachat d’une part, l’indemnité d’occupation et, si nécessaire, le partage judiciaire ou la vente aux enchères (licitation)."
 methode:
-  - titre: "Sans juge, en quelques semaines, dès 960 € TTC"
-    texte: "Divorce par consentement mutuel : chaque époux a son avocat ; la convention est déposée chez le notaire. Forfaits pour les divorces amiables simples, estimation en ligne en sept questions, confirmée par l’avocat."
-  - titre: "Devant le juge aux affaires familiales"
-    texte: "Divorce accepté, pour altération définitive du lien conjugal ou pour faute : audience d’orientation et mesures provisoires, mise en état, plaidoirie. Le cabinet négocie à chaque étape ce qui peut l’être."
+  - titre: "Divorce par consentement mutuel"
+    texte: "Vous vous accordez sur le divorce et sur toutes ses conséquences. Dans la procédure sans juge, chaque époux a son avocat. Les deux avocats rédigent la convention en lien avec le notaire pour le partage immobilier. Une fois signée, la convention est déposée chez un notaire."
+  - titre: "Divorce devant le juge aux affaires familiales"
+    texte: "Me Cousin examine avec vous les voies possibles du divorce judiciaire (divorce accepté, pour altération définitive du lien conjugal ou pour faute). Il prépare l’audience d’orientation et les demandes de mesures provisoires, puis défend vos intérêts jusqu’au jugement."
 encadre:
-  titre: "Estimez vos honoraires de divorce amiable"
-  texte: "Sept questions — enfants, prestation compensatoire, biens à partager, état de l’accord — et un ordre de grandeur des honoraires, dès 960 € TTC. L’avocat confirme ou ajuste : ni une promesse ni un plafond."
+  titre: "Combien coûte un divorce amiable à Rennes ?"
+  texte: "Le forfait de base du cabinet est de 960 € TTC pour un divorce simple, sans enfant à charge, partage, prestation compensatoire ni négociation. Les honoraires de l’autre avocat et les frais de notaire s’ajoutent. Sept questions permettent d’estimer vos honoraires, que l’avocat confirme ou ajuste par écrit."
   lien: "/services/devis-divorce"
-  libelle: "Obtenir une estimation"
+  libelle: "Estimer mes honoraires"
 faq:
-  - q: "Combien de temps dure un divorce ?"
-    r: "<p>Un divorce par consentement mutuel se règle en quelques semaines une fois l’accord trouvé. Un divorce contentieux dure de douze à vingt-quatre mois en première instance, davantage en cas de liquidation complexe.</p>"
-  - q: "Dois-je quitter le domicile ?"
-    r: "<p>Pas sans précaution : la jouissance du logement se règle par accord ou par le juge, et un départ précipité peut peser sur l’organisation de la résidence des enfants. Parlons-en avant.</p>"
-  - q: "Mon conjoint et moi sommes d’accord : avons-nous besoin de deux avocats ?"
-    r: "<p>Oui, depuis 2017 : le divorce par consentement mutuel sans juge exige un avocat par époux. C’est la garantie que chacun a été conseillé.</p>"
-  - q: "Quel juge pour un divorce à Rennes ?"
-    r: "<p>Le juge aux affaires familiales du tribunal judiciaire du lieu de résidence de la famille ou du parent chez qui vivent les enfants : Rennes, Saint-Malo, Saint-Brieuc, Nantes ou une autre juridiction selon votre situation. Le divorce par consentement mutuel se fait sans juge, par acte d’avocats déposé chez un notaire. Le cabinet intervient devant toutes les juridictions du ressort de la cour d’appel de Rennes et au-delà. Pour une autre commune, le moteur du cabinet indique le juge aux affaires familiales compétent : <a href=\"/competence-territoriale\">de quel tribunal dépend votre commune ?</a></p>"
-  - q: "Mon enfant majeur peut-il réclamer lui-même une pension ?"
-    r: "<p>Oui, depuis un arrêt de la Cour de cassation du 4 mars 2026 : l’enfant majeur a le droit et l’intérêt d’agir contre son père ou sa mère en contribution à son entretien et à son éducation. Le cabinet explique ce revirement et ses conséquences dans un <a href=\"/fiches/enfant-majeur-action-directe-contribution\">billet</a>.</p>"
-  - q: "Peut-on divorcer à distance ?"
-    r: "<p>Les rendez-vous peuvent se tenir en visioconférence ou par téléphone, les pièces se déposent en ligne de façon sécurisée ; seule la signature de la convention de divorce par consentement mutuel réunit les époux et leurs avocats. Pour un divorce judiciaire, la représentation par avocat dispense de comparaître à la plupart des audiences.</p>"
-fiches: ["proces-verbal-difficultes-prescription-creances-epoux", "appartement-propre-loyers-recompense-communaute", "indemnite-occupation-ordonnance-protection", "enfant-majeur-action-directe-contribution", "estimation-biens-partage-succession-indivision", "indivision-bloquee"]
+  - q: "Nous sommes d’accord pour divorcer, mais pas sur le partage. Quel divorce envisager ?"
+    r: '<p>Le divorce par consentement mutuel suppose un accord sur l’ensemble des conséquences du divorce. Si le partage reste litigieux, le cabinet examine avec vous la possibilité d’un divorce accepté. Vous acceptez tous deux le principe de la rupture et pouvez poursuivre les négociations sur le partage pendant la procédure.</p>'
+  - q: "Dois-je quitter le domicile conjugal ?"
+    r: '<p>Le départ de l’un des époux soulève plusieurs questions. Où les enfants vivront-ils ? Qui paiera les charges ? L’occupation du logement sera-t-elle gratuite ? En cas de désaccord, le juge peut régler provisoirement la jouissance du logement pendant la procédure.</p>'
+  - q: "Faut-il deux avocats pour un divorce amiable sans juge ?"
+    r: '<p>Oui, chaque époux choisit son propre avocat. Chacun peut ainsi faire vérifier les conséquences de l’accord pour lui avant de signer la <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10567">convention de divorce par consentement mutuel</a>.</p>'
+  - q: "Quel juge est compétent pour un divorce à Rennes ?"
+    r: '<p>Si la résidence familiale est à Rennes, le divorce judiciaire relève en principe du juge aux affaires familiales du tribunal judiciaire de Rennes. Si vous vivez déjà séparément, la résidence des enfants et les modalités d’exercice de l’autorité parentale peuvent notamment déterminer le tribunal compétent. Le cabinet vérifie votre situation au regard de l’<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039644533">article 1070 du code de procédure civile</a>.</p><p>Me Cousin intervient dans le ressort de la cour d’appel de Rennes et au-delà. Vous pouvez <a href="/competence-territoriale">rechercher le tribunal dont dépend votre commune</a>.</p>'
+  - q: "Combien de temps dure un divorce ?"
+    r: '<p>Les délais dépendent du nombre de points à négocier, des actes à préparer chez le notaire et, pour un divorce judiciaire, du calendrier du tribunal. Un accord sur la valeur de la maison peut laisser en suspens le financement du rachat de la part de votre conjoint.</p>'
+  - q: "Peut-on préparer son divorce à distance ?"
+    r: '<p>Le cabinet propose des rendez-vous par téléphone ou en visioconférence et un dépôt sécurisé des pièces. Pour un divorce amiable sans juge, les deux époux et leurs avocats se réunissent pour signer la convention. En cas de divorce judiciaire, Me Cousin vous précise les audiences auxquelles votre présence est nécessaire.</p>'
+  - q: "Quels documents apporter au premier rendez-vous ?"
+    r: '<p>Le contrat de mariage, les justificatifs de revenus, les titres de propriété et les tableaux de remboursement des prêts permettent un premier chiffrage. Si vous avez reçu une assignation, apportez-la avec les documents qui l’accompagnent. Retrouvez la <a href="/fiches/pieces-premier-rendez-vous">liste des pièces utiles à la consultation</a>.</p>'
+fiches: ["proces-verbal-difficultes-prescription-creances-epoux", "appartement-propre-loyers-recompense-communaute", "indemnite-occupation-ordonnance-protection", "estimation-biens-partage-succession-indivision", "indivision-bloquee"]
 ---
+
+**Et pour les enfants ?** La résidence, le droit de visite et la pension alimentaire se discutent dès la séparation et peuvent évoluer après le jugement. La page consacrée au [droit de la famille à Rennes](/domaines/droit-de-la-famille) détaille les démarches possibles, y compris pour un enfant majeur.

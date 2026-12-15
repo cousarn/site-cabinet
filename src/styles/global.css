@@ -64,8 +64,8 @@ address { font-style: normal; }
 .section--vert { background: var(--vert); color: var(--sur-vert); }
 .section--nuit { background: var(--vert-nuit); color: var(--sur-vert); }
 .section--vert h2, .section--nuit h2, .section--vert h3, .section--nuit h3, .section--vert h1 { color: var(--sur-vert); }
-.section--vert a, .section--nuit a { color: #E9D9B5; }
-.section--vert a:hover, .section--nuit a:hover { color: #fff; }
+.section--vert a:not(.btn), .section--nuit a:not(.btn) { color: #E9D9B5; }
+.section--vert a:not(.btn):hover, .section--nuit a:not(.btn):hover { color: #fff; }
 .pile { display: flex; flex-direction: column; gap: 16px; }
 .grille { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .grille--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }

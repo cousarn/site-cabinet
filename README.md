@@ -29,7 +29,7 @@ Mesure interne, sans cookie ni service tiers (aucun bandeau nécessaire).
 | Dossier | Contenu |
 |---|---|
 | `src/pages/` | une page = une URL (`cabinet.astro` → `/cabinet`) |
-| `src/content/domaines/*.md` | les 4 pages domaines : frontmatter structuré (situations, méthode, FAQ) |
+| `src/content/domaines/*.md` | les 5 pages de domaines, avec situations, méthode, FAQ et texte complémentaire en Markdown |
 | `src/content/fiches/*.md` | fiches pratiques, simulateurs, checklists, billets |
 | `src/data/cabinet.ts` | adresse, téléphone, horaires, confrères, accès, navigation, **année du serment** (le « 26 ans » se calcule tout seul) |
 | `src/data/honoraires.ts` | grille indicative |
@@ -48,7 +48,7 @@ Créer `src/content/fiches/mon-sujet.md` :
 title: "Titre de la fiche"
 description: "Une phrase de 160 caractères au plus, qui donne envie et contient le mot-clé."
 date: 2026-11-15
-domaine: successions        # successions | separation-divorce | droit-du-travail | procedure-appel | cabinet
+domaine: successions        # successions | separation-divorce | droit-de-la-famille | droit-du-travail | procedure-appel | cabinet
 type: fiche                 # fiche | simulateur | checklist | billet
 lecture: "5 min"
 ---

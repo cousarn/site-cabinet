@@ -70,11 +70,36 @@ export const navigation = {
     { href: '/contact', label: 'Contact' },
   ],
   domaines: [
-    { href: '/domaines/separation-divorce', titre: 'Séparation & divorce', accroche: 'Enfants, pension, patrimoine : préserver l’essentiel, vite.' },
-    { href: '/domaines/successions', titre: 'Successions, partages & indivision', accroche: 'Sortie contentieuse d’indivision, conflits d’associés de SCI familiale : en sortir sans y laisser votre part.' },
-    { href: '/domaines/droit-du-travail', titre: 'Droit du travail', accroche: 'Licenciement, rupture : accepter, contester ou négocier ?' },
-    { href: '/domaines/procedure-appel', titre: 'Procédure civile, appel & postulation', accroche: 'Un jugement à contester, un délai qui court.' },
-    { href: '/reglement-amiable', titre: 'Règlement amiable & médiation', accroche: 'Médiation, conciliation, négociation : y aller accompagné, en sortir avec un bon accord.' },
+    {
+      href: '/domaines/successions', titre: 'Successions, partages & indivision', icone: 'succession',
+      accroche: 'Un héritier refuse de signer ou conteste la valeur de la maison familiale.',
+      sujets: ['Succession bloquée chez le notaire', 'Partage judiciaire, licitation, SCI familiale', 'Testament, donations, recel successoral', 'Assurance-vie, salaire différé agricole'],
+    },
+    {
+      href: '/domaines/separation-divorce', titre: 'Divorce & séparation', icone: 'devis',
+      accroche: 'Vous vous séparez. Qui garde le logement et qui rembourse le prêt ?',
+      sujets: ['Divorce amiable ou judiciaire', 'Prestation compensatoire', 'Liquidation du régime matrimonial', 'Séparation de concubins ou de partenaires de PACS'],
+    },
+    {
+      href: '/domaines/droit-de-la-famille', titre: 'Droit de la famille', icone: 'famille',
+      accroche: 'Un déménagement, un nouvel emploi ou les études d’un enfant changent l’organisation familiale.',
+      sujets: ['Résidence des enfants et droit de visite', 'Autorité parentale', 'Pension alimentaire et frais des enfants', 'Convention parentale et révision du jugement'],
+    },
+    {
+      href: '/domaines/droit-du-travail', titre: 'Droit du travail', icone: 'travail',
+      accroche: 'Licenciement, rupture… Que pouvez-vous accepter, contester ou négocier ?',
+      sujets: ['Licenciement, inaptitude, prise d’acte', 'Harcèlement, travail dissimulé', 'Rupture conventionnelle, transaction', 'Salariés et employeurs'],
+    },
+    {
+      href: '/domaines/procedure-appel', titre: 'Procédure civile, appel & postulation', icone: 'procedure',
+      accroche: 'Vous souhaitez contester un jugement ou cherchez un confrère à Rennes pour une postulation.',
+      sujets: ['Appels devant les cours d’appel', 'Référés, incidents, exécution', 'Postulation pour les confrères', 'Renvoi après cassation'],
+    },
+    {
+      href: '/reglement-amiable', titre: 'Règlement amiable & médiation', icone: 'amiable',
+      accroche: 'Vous envisagez une médiation. Quels points discuter et comment formaliser votre accord ?',
+      sujets: ['Médiation judiciaire ou conventionnelle', 'Conciliation, procédure participative', 'Rédaction et homologation des accords', 'Liaison avec le médiateur, l’adversaire, le tribunal'],
+    },
   ],
   services: [
     { href: '/competence-territoriale', titre: 'Quel tribunal saisir ?', accroche: 'Moteur de compétence territoriale : un code postal ou une commune, et voici le tribunal judiciaire, le tribunal de proximité, le conseil de prud’hommes et la cour d’appel compétents — partout en France, outre-mer compris.', vedette: 'Outil gratuit' },

@@ -34,7 +34,7 @@ astro/
 ├── src/data/cabinet.ts        coordonnées, horaires, confrères, SIRET/TVA, assureur, médiateur, accès,
 │                              navigation (menus), liens Bookings (`bookings`), année du serment
 ├── src/data/honoraires.ts     grille indicative (`bareme`), barème de l'aide juridictionnelle (`aj`)
-├── src/content/domaines/*.md  les 5 pages « Domaines » : tout dans le frontmatter (situations, méthode, FAQ, fiches liées)
+├── src/content/domaines/*.md  les 5 pages de domaines (situations, méthode, FAQ, fiches liées et corps Markdown facultatif)
 ├── src/content/fiches/*.md    fiches pratiques et billets : frontmatter + Markdown
 ├── src/pages/*.astro          pages fixes (accueil, cabinet, honoraires, contact, mentions légales, règlement amiable…)
 ├── src/pages/services/        rendez-vous, consultation écrite, devis divorce, dépôt de pièces, assistant de pré-entretien
@@ -67,7 +67,7 @@ Règle de dépendance : une donnée affichée à plusieurs endroits vit dans `sr
    title: "Titre de la fiche"                       # 50 à 65 caractères, mot-clé devant
    description: "Une phrase de 170 caractères au plus (le build refuse au-delà)."
    date: 2026-10-18
-   domaine: successions        # successions | separation-divorce | droit-du-travail | procedure-appel | cabinet
+   domaine: successions        # successions | separation-divorce | droit-de-la-famille | droit-du-travail | procedure-appel | cabinet
    type: fiche                 # fiche | simulateur | checklist | billet
    lecture: "7 min"
    image: parlement            # parlement (défaut) | cour-de-cassation (billet sur un arrêt de la Cour de cassation ; photo Tiraden, CC BY-SA 4.0, crédit affiché sous l'image)
@@ -92,7 +92,9 @@ La fiche apparaît automatiquement sur `/fiches`, sur l'accueil (trois dernière
 
 ### 3.3 Ajouter ou modifier une page
 
-Copier la structure d'une page voisine (`reglement-amiable.astro` est un bon modèle : hero, sections, FAQ, CTA). Titre `<title>` de 50 à 65 caractères avec « | Arnaud Cousin », description de 120 à 160 caractères, un seul `h1`, fil d'Ariane `fil=[…]`. Ajouter l'entrée de menu dans `cabinet.ts › navigation` si la page doit être accessible depuis l'en-tête (le méga-menu « Domaines » et l'accueil se nourrissent de `navigation.domaines` : l'accueil attend aussi une icône, une accroche et une liste par entrée dans `index.astro`).
+Copier la structure d'une page voisine (`reglement-amiable.astro` est un bon modèle). Titre `<title>` de 50 à 65 caractères avec « | Arnaud Cousin », description de 120 à 160 caractères, un seul `h1`, fil d'Ariane `fil=[…]`. Ajouter l'entrée de menu dans `cabinet.ts › navigation` si la page doit être accessible depuis l'en-tête.
+
+Le méga-menu, l’accueil et la page Domaines partagent les entrées de `navigation.domaines` dans `src/data/cabinet.ts` (adresse, titre, icône, accroche et sujets). Pour un nouveau domaine de fiches, compléter aussi le schéma de `src/content.config.ts` et les libellés de `src/pages/fiches/[slug].astro`. Après une modification de fond, indiquer la date réelle dans `updated` (AAAA-MM-JJ) en tête du Markdown. Le sitemap la reprend pour les fiches et les domaines.
 
 ### 3.4 Photos
 

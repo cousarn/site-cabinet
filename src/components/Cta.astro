@@ -9,6 +9,7 @@ const { titre = 'Parlons de votre situation', texte = 'Réception sur rendez-vou
       <p class="surtitre">Contact</p>
       <h2>{titre}</h2>
       <p class="chapo">{texte}</p>
+      <slot name="domaine" />
     </div>
     <div class="actions">
       <a href="/services/rendez-vous" class="btn btn--clair btn--grand">Prendre rendez-vous</a>

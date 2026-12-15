@@ -1,6 +1,6 @@
 ---
 title: "Salaire différé agricole : qui peut le réclamer"
-description: "Les enfants qui ont travaillé sans rémunération sur l’exploitation familiale disposent d’une créance souvent ignorée au moment du partage. Conditions, calcul, délai."
+description: "Vous avez travaillé sans salaire sur la ferme familiale ? Qui peut réclamer un salaire différé agricole, comment le calculer et quelles preuves réunir ?"
 date: 2026-10-01
 domaine: successions
 type: fiche

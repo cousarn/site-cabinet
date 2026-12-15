@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
+import { acces, bookings, cabinet, navigation } from '../../data/cabinet';
 
 export async function getStaticPaths() {
   const domaines = await getCollection('domaines');
@@ -12,9 +13,21 @@ export async function getStaticPaths() {
 const { d } = Astro.props;
 const { Content } = await render(d);
 const fichesLiees = (await Promise.all(d.data.fiches.map((s) => getEntry('fiches', s)))).filter(Boolean);
+const chemin = `/domaines/${d.id}`;
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${cabinet.siteUrl}${chemin}#service`,
+  url: cabinet.siteUrl + chemin,
+  name: d.data.h1,
+  serviceType: navigation.domaines.find((e) => e.href === chemin)?.titre ?? d.data.h1,
+  description: d.data.description,
+  provider: { '@id': `${cabinet.siteUrl}/#cabinet` },
+  areaServed: { '@type': 'City', name: cabinet.adresse.ville },
+};
 ---
-<Base title={d.data.title} description={d.data.description} fil={[{ label: 'Domaines', href: '/domaines' }, { label: d.data.h1, href: `/domaines/${d.id}` }]}>
-  <Hero surtitre="Domaine d’intervention" titre={d.data.h1} chapo={d.data.accroche} image={d.data.image}>
+<Base title={d.data.title} description={d.data.description} jsonLd={service} fil={[{ label: 'Domaines', href: '/domaines' }, { label: d.data.h1, href: chemin }]}>
+  <Hero surtitre={cabinet.avocat} titre={d.data.h1} chapo={d.data.accroche} image={d.data.image}>
     <div slot="actions" style="display: flex; flex-wrap: wrap; gap: 14px">
       <a href="/services/rendez-vous" class="btn btn--clair">Prendre rendez-vous</a>
       <a href="/services/consultation-ecrite" class="btn btn--contour-clair">Poser ma question par écrit</a>
@@ -32,7 +45,18 @@ const fichesLiees = (await Promise.all(d.data.fiches.map((s) => getEntry('fiches
           </div>
         ))}
       </div>
-      <div class="prose"><Content /></div>
+      {d.body?.trim() && <div class="prose"><Content /></div>}
+      <aside class="consultation" aria-label="Première consultation">
+        <div class="pile">
+          <h2>Premier rendez-vous à {cabinet.adresse.ville}</h2>
+          <p>{cabinet.adresse.rue}, {cabinet.adresse.cp} {cabinet.adresse.ville} · Métro {acces.metro[0].station} à {acces.metro[0].distance}</p>
+          <p><a href="/contact">Accès au cabinet</a> · <a href={`tel:${cabinet.telephoneE164}`}>{cabinet.telephone}</a></p>
+        </div>
+        <div class="pile">
+          <p>Première consultation au cabinet, par téléphone ou en visio<br /><strong>{bookings.prix}</strong> · <a href="/honoraires">Honoraires</a></p>
+          <a class="btn btn--plein" href="/services/rendez-vous">Prendre rendez-vous</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -81,3 +105,10 @@ const fichesLiees = (await Promise.all(d.data.fiches.map((s) => getEntry('fiches
 
   <Cta />
 </Base>
+
+<style>
+  .consultation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 44px; align-items: center; padding: clamp(20px, 3vw, 36px); border-left: 3px solid var(--laiton); background: var(--ivoire); }
+  .consultation h2 { font-size: clamp(24px, 3vw, 32px); }
+  .consultation .pile { gap: 10px; align-items: flex-start; }
+  .consultation p { font-size: 15px; }
+</style>

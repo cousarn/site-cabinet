@@ -1,6 +1,6 @@
 ---
 title: "Délivrance du legs : le piège des cinq ans"
-description: "Désigné dans un testament ? Il faut encore demander la délivrance du legs, dans les cinq ans. Passé ce délai, le legs tombe et les héritiers légaux gardent tout."
+description: "Un testament vous désigne. À qui demander la délivrance du legs, dans quel délai et comment obtenir le bien ou la somme qui vous revient ?"
 date: 2026-10-18
 domaine: successions
 type: fiche

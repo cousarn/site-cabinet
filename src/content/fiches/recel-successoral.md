@@ -1,6 +1,6 @@
 ---
 title: "Recel successoral : pourquoi il faut agir sans tarder"
-description: "Retraits suspects, donation cachée, héritier dissimulé : la sanction du recel est sévère, mais l’action se prescrit par cinq ans et suppose un partage encore ouvert."
+description: "Retraits inexpliqués sur les comptes du défunt, donation passée sous silence… Comment prouver un recel successoral et dans quel délai agir ?"
 date: 2026-10-18
 domaine: successions
 type: fiche

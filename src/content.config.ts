@@ -10,7 +10,7 @@ const fiches = defineCollection({
     description: z.string().max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    domaine: z.enum(['successions', 'separation-divorce', 'droit-du-travail', 'procedure-appel', 'cabinet']),
+    domaine: z.enum(['successions', 'separation-divorce', 'droit-de-la-famille', 'droit-du-travail', 'procedure-appel', 'cabinet']),
     type: z.enum(['fiche', 'simulateur', 'checklist', 'billet']).default('fiche'),
     lecture: z.string().optional(), // « 6 min »
     draft: z.boolean().default(false),
@@ -24,6 +24,7 @@ const domaines = defineCollection({
   schema: z.object({
     title: z.string(),          // <title> / H1 SEO
     h1: z.string(),
+    updated: z.coerce.date().optional(),
     description: z.string().max(170),
     accroche: z.string(),       // sous le H1 : le besoin du client
     image: z.enum(['parlement', 'couloir', 'cite', 'themis']).default('parlement'),

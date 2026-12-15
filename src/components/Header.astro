@@ -38,7 +38,7 @@ const fleche = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
           <div class="nav__groupe">
             <a href={item.href} aria-current={estCourant(item.href) ? 'page' : undefined} aria-haspopup="true" aria-expanded="false">{item.label} <Fragment set:html={chevron} /></a>
             <button type="button" class="nav__ouvrir" aria-label={`Ouvrir le sous-menu ${item.label}`} aria-expanded="false"><Fragment set:html={chevron} /></button>
-            <div class={`mega ${item.menu === 'services' ? 'mega--3' : ''}`} role="group" aria-label={item.label}>
+            <div class="mega mega--3" role="group" aria-label={item.label}>
               {(item.menu === 'domaines' ? navigation.domaines : navigation.services).map((e) => (
                 <a href={e.href} class={'vedette' in e ? 'mega__vedette' : undefined}>{'vedette' in e && <span class="mega__etiquette">{e.vedette}</span>}<span class="mega__titre">{e.titre} <Fragment set:html={fleche} /></span><span class="mega__texte">{e.accroche}</span></a>
               ))}

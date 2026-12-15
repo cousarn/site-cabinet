@@ -57,9 +57,9 @@ const alt = 'Maître Arnaud Cousin, avocat au Barreau de Rennes';
       <p class="ha-c__credit">Photo : David Ferrière</p>
       <div class="conteneur ha-c__grille">
         <div class="ha-texte pile entree">
-          <p class="surtitre ha-surtitre"><span class="filet"></span>Famille · Successions · Travail · Procédure civile</p>
-          <h1>Écouter. Analyser.<br />Conseiller. <em>Agir.</em></h1>
-          <p class="chapo">Séparation, succession bloquée, licenciement : vous devez savoir vite où vous en êtes, et à quel prix. Négociateur pugnace ou défenseur combatif, avocat à Rennes depuis {anneesEnLettres(n)} ans : appui, soutien et conseil, à des conditions transparentes.</p>
+          <h1 class="surtitre ha-surtitre"><span class="filet"></span>Arnaud Cousin, avocat à Rennes</h1>
+          <p class="ha-devise">Écouter. Analyser.<br />Conseiller. <em>Agir.</em></p>
+          <p class="chapo">Une <a href="/domaines/successions">succession bloquée</a>, un <a href="/domaines/separation-divorce">divorce</a>, un désaccord sur la <a href="/domaines/droit-de-la-famille">résidence des enfants</a> ou un licenciement ? Depuis {anneesEnLettres(n)} ans, je vous conseille et défends vos intérêts, de la négociation au procès.</p>
           <div class="ha-boutons"><a href="/services/rendez-vous" class="btn btn--clair btn--grand">Prendre rendez-vous</a><a href="/services/consultation-ecrite" class="btn btn--contour-clair btn--grand">Consultation écrite en ligne</a></div>
           <p class="ha-urgence">Urgence, délai qui expire : <a href={`tel:${cabinet.telephoneE164}`}>{cabinet.telephone}</a> — prise de message 24h/24.</p>
         </div>
@@ -133,8 +133,11 @@ const alt = 'Maître Arnaud Cousin, avocat au Barreau de Rennes';
   .ha-c__credit { position: absolute; z-index: 3; right: calc(44% + 14px); bottom: 26px; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--laiton-clair); opacity: .85; white-space: nowrap; }
   .ha-c__grille { position: relative; z-index: 2; min-height: 680px; display: flex; align-items: center; padding-top: 72px; padding-bottom: 72px; }
   .ha--c .ha-texte { max-width: 540px; }
-  .ha--c h1 { color: var(--sur-vert); }
-  .ha--c h1 em { color: var(--laiton-clair); }
+  .ha--c h1.ha-surtitre { font: 500 14px/1.5 var(--sans); }
+  .ha-devise { font: 400 clamp(42px, 5.4vw, 70px)/1.1 var(--serif); letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .ha-devise em { color: var(--laiton-clair); }
+  .ha--c .chapo a { color: var(--sur-vert); text-decoration-color: var(--laiton-clair); text-underline-offset: .2em; }
+  .ha--c .chapo a:hover { text-decoration-color: currentColor; }
   .ha--c .surtitre { color: var(--laiton-clair); }
   .ha--c .filet { background: var(--laiton-clair); }
   .ha--c .chapo { color: #D8DDD6; }
@@ -154,7 +157,7 @@ const alt = 'Maître Arnaud Cousin, avocat au Barreau de Rennes';
 
   /* ---- Mobile --------------------------------------------------------------------- */
   @media (max-width: 860px) {
-    .ha h1 { font-size: clamp(38px, 10.5vw, 48px); }
+    .ha h1, .ha-devise { font-size: clamp(34px, 10.5vw, 48px); }
     .ha-fond img { opacity: .18; }
     .ha-a__photo { position: relative; width: 100%; height: 100vw; max-height: 540px; }
     .ha-a__photo img { object-position: 50% 30%; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 26%, #000 100%); mask-image: linear-gradient(0deg, transparent 0%, #000 26%, #000 100%); }

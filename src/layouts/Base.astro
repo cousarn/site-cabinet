@@ -36,13 +36,13 @@ const organisation = {
   address: { '@type': 'PostalAddress', streetAddress: cabinet.adresse.rue, postalCode: cabinet.adresse.cp, addressLocality: cabinet.adresse.ville, addressCountry: cabinet.adresse.pays },
   geo: { '@type': 'GeoCoordinates', latitude: cabinet.geo.lat, longitude: cabinet.geo.lon },
   openingHours: cabinet.horairesSchema,
-  areaServed: ['France'],
+  areaServed: [{ '@type': 'City', name: cabinet.adresse.ville }, { '@type': 'Country', name: 'France' }],
   knowsAbout: ['Droit de la famille', 'Divorce', 'Successions', 'Partage judiciaire', 'Sortie contentieuse d’indivision', 'Licitation', 'Recel successoral', 'Délivrance de legs', 'Conflits d’associés de SCI familiale', 'Droit du travail', 'Procédure civile', 'Postulation', 'Médiation et règlement amiable'],
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${cabinet.nom}, ${cabinet.adresse.rue}, ${cabinet.adresse.cp} ${cabinet.adresse.ville}`)}`,
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Virement, chèque, carte bancaire et PayPal (consultation en ligne)',
   availableLanguage: 'fr',
-  founder: { '@type': 'Person', name: cabinet.avocat, jobTitle: 'Avocat', memberOf: { '@type': 'Organization', name: `Ordre des avocats du ${cabinet.barreau}` } },
+  founder: { '@type': 'Person', name: cabinet.avocat, jobTitle: 'Avocat', url: `${cabinet.siteUrl}/cabinet`, sameAs: 'https://www.ordre-avocats-rennes.fr/avocat-arnaud-cousin', memberOf: { '@type': 'Organization', name: `Ordre des avocats du ${cabinet.barreau}` } },
   priceRange: '€€',
 };
 const filAriane = fil && fil.length ? {

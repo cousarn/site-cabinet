@@ -28,7 +28,7 @@ const jsonLd = {
   isPartOf: { '@id': `${cabinet.siteUrl}/#cabinet` },
   about: ['Compétence territoriale', 'Tribunal judiciaire', 'Tribunal de proximité', 'Conseil de prud’hommes', 'Cour d’appel'],
   spatialCoverage: ['France métropolitaine', 'Outre-mer'],
-  dateModified: '2026-11-04',
+  dateModified: '2026-12-15',
 };
 ---
 <Base title={titre} description={description} jsonLd={jsonLd} fil={[{ label: 'Services en ligne', href: '/services' }, { label: 'Quel tribunal saisir ?', href: '/competence-territoriale' }]}>
@@ -56,6 +56,11 @@ const jsonLd = {
       </form>
       <div id="propositions" class="propositions" role="listbox" aria-label="Communes correspondantes" hidden></div>
       <div id="resultat" class="resultat" aria-live="polite" hidden></div>
+      <aside class="orientation pile">
+        <h3>Consulter un avocat à Rennes</h3>
+        <p>Votre demande concerne une <a href="/domaines/successions">succession bloquée</a>, un <a href="/domaines/separation-divorce">divorce</a> ou <a href="/domaines/droit-de-la-famille">la résidence des enfants et la pension alimentaire</a>&nbsp;? Me Arnaud Cousin vérifie avec vous quel tribunal saisir et quelles pièces réunir.</p>
+        <p><a class="lien" href="/services/rendez-vous">Prendre rendez-vous</a></p>
+      </aside>
       <noscript><p class="muet">Le moteur nécessite JavaScript. Le fichier des ressorts est téléchargeable&nbsp;: <a href="/data/competence-territoriale.json">competence-territoriale.json</a>.</p></noscript>
     </div>
   </section>
@@ -165,6 +170,7 @@ const jsonLd = {
 </Base>
 
 <style>
+  .orientation { border-left: 3px solid var(--laiton); padding: 6px 0 6px 20px; margin-top: 18px; gap: 8px; font-size: 15px; }
   .recherche { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; max-width: 720px; }
   .recherche input { font-size: 18px; }
   .propositions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 920px; }
