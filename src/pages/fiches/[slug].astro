@@ -122,5 +122,9 @@ const jsonLd = {
   .prose table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 0 0 20px; }
   .prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--ligne); vertical-align: top; }
   .prose th { color: var(--vert); background: var(--ivoire); }
+  @media (max-width: 600px) {
+    .prose table { font-size: 14px; line-height: 1.5; }
+    .prose th, .prose td { padding: 9px 5px; hyphens: auto; overflow-wrap: anywhere; }
+  }
   .prose .encadre { border: 1px solid var(--ligne); border-radius: var(--r); padding: 20px 22px; background: var(--ivoire); margin: 24px 0; }
 </style>
