@@ -1,0 +1,353 @@
+{
+ "_source": "Arbre de décision « divorce sans juge et étranger » du 17/12/2026 : OneDrive du cabinet › DOSSIERS CABINET › _Site internet › DIP divorce sans juge › D-arbre-decision.md (§ 3 classement des pays, § 7 textes). N'ajouter aucune règle ni aucun texte juridique qui n'en vienne pas. Lu par public/api/_devis-orientation.php (serveur) et importé par src/scripts/devis-orientation.ts et les pages (affichage).",
+ "categories": {
+  "UE": ["DE", "AT", "BE", "BG", "CY", "HR", "ES", "EE", "FI", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "CZ", "RO", "SK", "SI", "SE"],
+  "CH": ["CH"],
+  "UK": ["GB"],
+  "JUGE": ["DZ", "MA", "TN", "TR"]
+ },
+ "adjectifs": {
+  "DZ": "algérien",
+  "MA": "marocain",
+  "TN": "tunisien",
+  "TR": "turc"
+ },
+ "pays": [
+  ["AF", "Afghanistan"],
+  ["ZA", "Afrique du Sud"],
+  ["AL", "Albanie"],
+  ["DZ", "Algérie"],
+  ["DE", "Allemagne"],
+  ["AD", "Andorre"],
+  ["AO", "Angola"],
+  ["AG", "Antigua-et-Barbuda"],
+  ["SA", "Arabie saoudite"],
+  ["AR", "Argentine"],
+  ["AM", "Arménie"],
+  ["AU", "Australie"],
+  ["AT", "Autriche"],
+  ["AZ", "Azerbaïdjan"],
+  ["BS", "Bahamas"],
+  ["BH", "Bahreïn"],
+  ["BD", "Bangladesh"],
+  ["BB", "Barbade"],
+  ["BE", "Belgique"],
+  ["BZ", "Belize"],
+  ["BJ", "Bénin"],
+  ["BT", "Bhoutan"],
+  ["BY", "Biélorussie"],
+  ["BO", "Bolivie"],
+  ["BA", "Bosnie-Herzégovine"],
+  ["BW", "Botswana"],
+  ["BR", "Brésil"],
+  ["BN", "Brunei"],
+  ["BG", "Bulgarie"],
+  ["BF", "Burkina Faso"],
+  ["BI", "Burundi"],
+  ["KH", "Cambodge"],
+  ["CM", "Cameroun"],
+  ["CA", "Canada"],
+  ["CV", "Cap-Vert"],
+  ["CL", "Chili"],
+  ["CN", "Chine"],
+  ["CY", "Chypre"],
+  ["CO", "Colombie"],
+  ["KM", "Comores"],
+  ["CG", "Congo"],
+  ["CD", "République démocratique du Congo"],
+  ["KP", "Corée du Nord"],
+  ["KR", "Corée du Sud"],
+  ["CR", "Costa Rica"],
+  ["CI", "Côte d’Ivoire"],
+  ["HR", "Croatie"],
+  ["CU", "Cuba"],
+  ["DK", "Danemark"],
+  ["DJ", "Djibouti"],
+  ["DM", "Dominique"],
+  ["EG", "Égypte"],
+  ["AE", "Émirats arabes unis"],
+  ["EC", "Équateur"],
+  ["ER", "Érythrée"],
+  ["ES", "Espagne"],
+  ["EE", "Estonie"],
+  ["SZ", "Eswatini"],
+  ["VA", "Vatican (Saint-Siège)"],
+  ["US", "États-Unis"],
+  ["ET", "Éthiopie"],
+  ["FJ", "Fidji"],
+  ["FI", "Finlande"],
+  ["GA", "Gabon"],
+  ["GM", "Gambie"],
+  ["GE", "Géorgie"],
+  ["GH", "Ghana"],
+  ["GR", "Grèce"],
+  ["GD", "Grenade"],
+  ["GT", "Guatemala"],
+  ["GN", "Guinée"],
+  ["GQ", "Guinée équatoriale"],
+  ["GW", "Guinée-Bissau"],
+  ["GY", "Guyana"],
+  ["HT", "Haïti"],
+  ["HN", "Honduras"],
+  ["HU", "Hongrie"],
+  ["MH", "Îles Marshall"],
+  ["SB", "Îles Salomon"],
+  ["IN", "Inde"],
+  ["ID", "Indonésie"],
+  ["IQ", "Irak"],
+  ["IR", "Iran"],
+  ["IE", "Irlande"],
+  ["IS", "Islande"],
+  ["IL", "Israël"],
+  ["IT", "Italie"],
+  ["JM", "Jamaïque"],
+  ["JP", "Japon"],
+  ["JO", "Jordanie"],
+  ["KZ", "Kazakhstan"],
+  ["KE", "Kenya"],
+  ["KG", "Kirghizstan"],
+  ["KI", "Kiribati"],
+  ["XK", "Kosovo"],
+  ["KW", "Koweït"],
+  ["LA", "Laos"],
+  ["LS", "Lesotho"],
+  ["LV", "Lettonie"],
+  ["LB", "Liban"],
+  ["LR", "Liberia"],
+  ["LY", "Libye"],
+  ["LI", "Liechtenstein"],
+  ["LT", "Lituanie"],
+  ["LU", "Luxembourg"],
+  ["MK", "Macédoine du Nord"],
+  ["MG", "Madagascar"],
+  ["MY", "Malaisie"],
+  ["MW", "Malawi"],
+  ["MV", "Maldives"],
+  ["ML", "Mali"],
+  ["MT", "Malte"],
+  ["MA", "Maroc"],
+  ["MU", "Maurice"],
+  ["MR", "Mauritanie"],
+  ["MX", "Mexique"],
+  ["FM", "Micronésie"],
+  ["MD", "Moldavie"],
+  ["MC", "Monaco"],
+  ["MN", "Mongolie"],
+  ["ME", "Monténégro"],
+  ["MZ", "Mozambique"],
+  ["MM", "Birmanie (Myanmar)"],
+  ["NA", "Namibie"],
+  ["NR", "Nauru"],
+  ["NP", "Népal"],
+  ["NI", "Nicaragua"],
+  ["NE", "Niger"],
+  ["NG", "Nigeria"],
+  ["NO", "Norvège"],
+  ["NZ", "Nouvelle-Zélande"],
+  ["OM", "Oman"],
+  ["UG", "Ouganda"],
+  ["UZ", "Ouzbékistan"],
+  ["PK", "Pakistan"],
+  ["PW", "Palaos"],
+  ["PA", "Panama"],
+  ["PG", "Papouasie-Nouvelle-Guinée"],
+  ["PY", "Paraguay"],
+  ["NL", "Pays-Bas"],
+  ["PE", "Pérou"],
+  ["PH", "Philippines"],
+  ["PL", "Pologne"],
+  ["PT", "Portugal"],
+  ["QA", "Qatar"],
+  ["CF", "République centrafricaine"],
+  ["DO", "République dominicaine"],
+  ["RO", "Roumanie"],
+  ["GB", "Royaume-Uni"],
+  ["RU", "Russie"],
+  ["RW", "Rwanda"],
+  ["KN", "Saint-Christophe-et-Niévès"],
+  ["SM", "Saint-Marin"],
+  ["VC", "Saint-Vincent-et-les Grenadines"],
+  ["LC", "Sainte-Lucie"],
+  ["SV", "Salvador"],
+  ["WS", "Samoa"],
+  ["ST", "Sao Tomé-et-Principe"],
+  ["SN", "Sénégal"],
+  ["RS", "Serbie"],
+  ["SC", "Seychelles"],
+  ["SL", "Sierra Leone"],
+  ["SG", "Singapour"],
+  ["SK", "Slovaquie"],
+  ["SI", "Slovénie"],
+  ["SO", "Somalie"],
+  ["SD", "Soudan"],
+  ["SS", "Soudan du Sud"],
+  ["LK", "Sri Lanka"],
+  ["SE", "Suède"],
+  ["CH", "Suisse"],
+  ["SR", "Suriname"],
+  ["SY", "Syrie"],
+  ["TJ", "Tadjikistan"],
+  ["TW", "Taïwan"],
+  ["TZ", "Tanzanie"],
+  ["TD", "Tchad"],
+  ["CZ", "Tchéquie (République tchèque)"],
+  ["PS", "Palestine"],
+  ["TH", "Thaïlande"],
+  ["TL", "Timor oriental"],
+  ["TG", "Togo"],
+  ["TO", "Tonga"],
+  ["TT", "Trinité-et-Tobago"],
+  ["TN", "Tunisie"],
+  ["TM", "Turkménistan"],
+  ["TR", "Turquie"],
+  ["TV", "Tuvalu"],
+  ["UA", "Ukraine"],
+  ["UY", "Uruguay"],
+  ["VU", "Vanuatu"],
+  ["VE", "Venezuela"],
+  ["VN", "Viêt Nam"],
+  ["YE", "Yémen"],
+  ["ZM", "Zambie"],
+  ["ZW", "Zimbabwe"]
+ ],
+ "sorties": {
+  "DCM_OK": {
+   "montant": true,
+   "libelle": "",
+   "titre": "Pas d’obstacle international apparent.",
+   "paragraphes": [
+    {
+     "texte": "Aucun lien avec un pays étranger ne ressort de vos réponses."
+    },
+    {
+     "texte": "Le divorce par consentement mutuel par acte d’avocats paraît adapté à votre situation."
+    },
+    {
+     "texte": "Votre avocat le vérifiera au premier rendez-vous."
+    }
+   ]
+  },
+  "DCM_OK_INTERNATIONAL": {
+   "montant": true,
+   "libelle": "international UE ou Suisse",
+   "titre": "Le divorce sans juge paraît adapté, avec une précaution.",
+   "paragraphes": [
+    {
+     "texte": "Votre divorce sera reconnu dans les autres pays de l’Union européenne, sauf le Danemark, sur présentation d’un certificat délivré par le tribunal judiciaire du lieu où la convention a été déposée chez le notaire.",
+     "si": "ue"
+    },
+    {
+     "texte": "Si l’un de vous a un lien avec la Suisse, le divorce s’y inscrit au vu de la convention et de l’attestation de dépôt du notaire.",
+     "si": "ch"
+    },
+    {
+     "texte": "La convention désignera expressément la loi française comme loi de votre divorce."
+    },
+    {
+     "texte": "Votre avocat le vérifiera au premier rendez-vous."
+    }
+   ]
+  },
+  "DCM_VERIF": {
+   "montant": false,
+   "libelle": "vérification avant devis",
+   "titre": "Le divorce sans juge est peut-être possible, mais il faut d’abord vérifier deux points.",
+   "paragraphes": [
+    {
+     "texte": "Votre situation présente un lien avec un pays étranger.",
+     "si": "lien"
+    },
+    {
+     "texte": "Votre situation présente peut-être un lien avec un pays étranger.",
+     "si": "sans_lien"
+    },
+    {
+     "texte": "Certaines de vos réponses restent à préciser.",
+     "si": "nsp"
+    },
+    {
+     "texte": "Il faut s’assurer que la loi française peut s’appliquer à votre divorce et que ce pays reconnaîtra un divorce prononcé sans juge."
+    },
+    {
+     "texte": "Sans cette vérification, vous risqueriez d’être divorcés en France mais toujours mariés dans l’autre pays."
+    },
+    {
+     "texte": "Nous faisons cette vérification lors d’un premier rendez-vous, avant de vous proposer un forfait."
+    }
+   ]
+  },
+  "JUGE_CONSEILLE": {
+   "montant": false,
+   "libelle": "divorce judiciaire amiable conseillé",
+   "titre": "Le divorce sans juge est déconseillé dans votre situation.",
+   "paragraphes": [
+    {
+     "texte": "Le droit {adjectif} exige qu’un juge prononce ou contrôle le divorce, même quand les époux sont d’accord.",
+     "si": "juge"
+    },
+    {
+     "texte": "Une partie de votre accord devra s’appliquer hors de l’Union européenne, où une convention signée sans juge risque de ne pas être reconnue.",
+     "si": "effets"
+    },
+    {
+     "texte": "Un divorce sans juge risquerait de ne pas y être reconnu, et vous resteriez mariés au regard de ce pays."
+    },
+    {
+     "texte": "Vous pouvez divorcer à l’amiable devant le juge."
+    },
+    {
+     "texte": "Vous acceptez ensemble le principe du divorce, vous saisissez le juge par une demande commune et il homologue l’accord préparé avec vos avocats."
+    },
+    {
+     "texte": "Le jugement obtenu peut ensuite être reconnu dans l’autre pays selon ses propres règles."
+    }
+   ]
+  },
+  "JUGE_INTERNE": {
+   "montant": false,
+   "libelle": "divorce sans juge exclu (protection ou audition de l’enfant)",
+   "titre": "Le divorce sans juge n’est pas possible dans votre situation.",
+   "paragraphes": [
+    {
+     "texte": "Lorsqu’un époux est sous tutelle, curatelle ou habilitation familiale, la loi exclut le divorce par consentement mutuel.",
+     "si": "protection"
+    },
+    {
+     "texte": "Lorsqu’un enfant demande à être entendu, le divorce par consentement mutuel doit être soumis au juge.",
+     "si": "enfant"
+    }
+   ]
+  },
+  "DCM_IMPOSSIBLE": {
+   "montant": false,
+   "libelle": "loi française inapplicable",
+   "titre": "Le divorce sans juge français n’est pas ouvert dans votre situation.",
+   "paragraphes": [
+    {
+     "texte": "Il suppose que la loi française s’applique à votre divorce."
+    },
+    {
+     "texte": "Elle ne peut s’appliquer que si vous vivez tous deux en France, si l’un de vous est français, ou si votre dernière résidence commune était en France et que l’un de vous y vit encore."
+    },
+    {
+     "texte": "Un premier rendez-vous permet de déterminer dans quel pays et devant quel juge divorcer."
+    }
+   ]
+  },
+  "CONSULTATION": {
+   "montant": false,
+   "libelle": "résidence hors de France, consultation",
+   "titre": "Votre situation doit être examinée avant tout devis.",
+   "paragraphes": [
+    {
+     "texte": "Vous vivez hors de France, et un divorce sans juge français risquerait de ne pas être reconnu dans votre pays de résidence."
+    },
+    {
+     "texte": "Un premier rendez-vous permet de déterminer dans quel pays et devant quel juge divorcer."
+    }
+   ]
+  }
+ },
+ "avertissement": "Si votre titre de séjour ou une demande de nationalité française dépend de votre mariage, le divorce, avec ou sans juge, peut avoir des conséquences : parlez-en à votre avocat.",
+ "mention": "Cette orientation repose sur vos seules réponses et ne garantit pas la reconnaissance du divorce à l’étranger ; l’avocat la vérifie avec vous."
+}
