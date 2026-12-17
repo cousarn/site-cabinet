@@ -2,13 +2,14 @@
 /** Estimation d'honoraires — divorce par consentement mutuel. Grille HT du cabinet dans $CONFIG['devis'], TVA dans $CONFIG['tva']. */
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
+require __DIR__ . '/_devis-orientation.php';
 exiger_post();
 controle_anti_robot('devis');
 limiter_debit('devis');
 
-// Question préalable : nationalité étrangère (double comprise) ou mariage célébré ou enregistré à l'étranger ou auprès d'un consulat.
-// Tout autre réponse que « Non » (Oui, Je ne sais pas, absente) : aucune estimation chiffrée, l'avocat vérifie d'abord la procédure
-// (certains pays ne reconnaissent pas le divorce sans juge).
+// Étape 1 — situation internationale. Question préalable : nationalité étrangère (double comprise) ou mariage célébré
+// ou enregistré à l'étranger ou auprès d'un consulat. L'orientation (estimation ou vérification par l'avocat) est décidée
+// par orientation_devis() (_devis-orientation.php), jamais par le navigateur.
 $international = champ('international', 20);
 if (!in_array($international, ['Non', 'Oui', 'Je ne sais pas'], true)) { $international = 'Non renseignée'; }
 $precision     = champ('precision', 500);
@@ -24,7 +25,9 @@ if (!email_valide($email)) { erreur('Un courriel valide est nécessaire pour rec
 
 $signature = "Cabinet Arnaud Cousin — Avocat au Barreau de Rennes\n15 rue du Puits Mauger, 35000 Rennes · 02 30 96 33 35 · " . SITE_URL . "/services/devis-divorce\n";
 
-if ($international !== 'Non') {
+$orientation = orientation_devis(['international' => $international]);
+
+if ($orientation === 'verification') {
     $ref = reference();
     $declare = match ($international) {
         'Oui'            => "Vous indiquez que l'un de vous a une nationalité étrangère, ou que votre mariage a été célébré ou enregistré à l'étranger ou auprès d'un consulat.",

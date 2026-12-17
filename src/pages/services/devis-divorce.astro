@@ -7,19 +7,33 @@ import Jeton from '../../components/Jeton.astro';
   <Hero variante="clair" surtitre="Divorce par consentement mutuel" titre="Divorce par consentement mutuel : estimez vos honoraires" chapo="Forfaits divorce amiable dès 960 € TTC pour les situations simples. Huit questions pour situer la vôtre — lien avec l’étranger, enfants, prestation compensatoire, biens à partager, état de l’accord : c’est ce qui fait varier le travail, donc le prix." image="themis" />
   <section class="section">
     <div class="conteneur deux-colonnes" style="align-items: start">
-      <!-- Formulaire traité par /api/devis.php : calcul côté serveur, courriel à l'avocat et au demandeur.
-           Question 1 préalable : nationalité étrangère ou mariage à l'étranger (Oui / Je ne sais pas) = aucune estimation, l'avocat vérifie d'abord la procédure. -->
-      <form class="pile" id="form-devis" method="post" action="/api/devis.php" style="gap: 16px">
-        <label class="champ">1. L’un de vous a-t-il une nationalité étrangère (double nationalité comprise), ou votre mariage a-t-il été célébré ou enregistré à l’étranger ou auprès d’un consulat ?<select name="international" id="devis-international" required><option value="">Choisissez</option><option value="Non">Non</option><option value="Oui">Oui</option><option value="Je ne sais pas">Je ne sais pas</option></select></label>
-        <div id="devis-etranger" class="pile" hidden style="gap: 14px" aria-live="polite">
-          <div style="border-left: 2px solid var(--laiton-clair); padding-left: 16px; font-size: 15px" class="pile">
-            <p style="margin: 0">Le divorce par consentement mutuel se fait sans juge : une convention signée par chacun des époux et son avocat, puis déposée chez un notaire.</p>
-            <p style="margin: 0">Certains pays ne reconnaissent pas un divorce obtenu sans juge : les époux pourraient y rester mariés, même divorcés en France.</p>
-            <p style="margin: 0">Avant toute estimation, l’avocat vérifie donc la procédure adaptée à votre situation : le site ne vous donne pas de montant, le cabinet vous répond par écrit sous 48 heures ouvrées.</p>
-          </div>
-          <label class="champ">Si vous le savez : nationalité de chacun de vous, pays du mariage, enregistrement auprès d’un consulat<textarea name="precision" maxlength="500" style="min-height: 96px" placeholder="Nationalités de chacun, double nationalité comprise ; ville et pays du mariage ; transcription éventuelle au consulat."></textarea></label>
-        </div>
-        <div id="devis-suite" class="pile" style="gap: 16px">
+      <!-- Formulaire en étapes traité par /api/devis.php (calcul et décision côté serveur, courriel à l'avocat et au demandeur).
+           Étape 1 : situation internationale → orientation (src/scripts/devis-orientation.ts, jumeau de api/_devis-orientation.php).
+           « estimation » : étape 2 (questions du devis) puis envoi ; « verification » : panneau d'orientation puis envoi, sans montant.
+           Les futures questions de l'arbre de droit international privé se placent dans l'étape 1, leurs résultats dans #devis-orientation
+           (un bloc data-orientation par sortie). -->
+      <form class="pile" id="form-devis" method="post" action="/api/devis.php" style="gap: 32px">
+        <fieldset class="etape" id="etape-situation">
+          <legend class="etape__titre"><span class="surtitre">Étape 1</span><span class="etape__nom">Situation internationale</span></legend>
+          <label class="champ">1. L’un de vous a-t-il une nationalité étrangère (double nationalité comprise), ou votre mariage a-t-il été célébré ou enregistré à l’étranger ou auprès d’un consulat ?<select name="international" required><option value="">Choisissez</option><option value="Non">Non</option><option value="Oui">Oui</option><option value="Je ne sais pas">Je ne sais pas</option></select></label>
+          <button type="button" id="devis-continuer" class="btn btn--plein" hidden style="align-self: flex-start">Continuer</button>
+        </fieldset>
+
+        <section id="devis-orientation" class="orientation pile" hidden tabindex="-1" aria-labelledby="devis-orientation-titre">
+          <span class="surtitre" id="devis-orientation-titre">Orientation</span>
+          <fieldset class="etape" data-orientation="verification" hidden>
+            <legend class="visually-hidden">Vérification par l’avocat</legend>
+            <p class="orientation__titre">Pas d’estimation en ligne : l’avocat vérifie d’abord la procédure.</p>
+            <p>Le divorce par consentement mutuel se fait sans juge : une convention signée par chacun des époux et son avocat, puis déposée chez un notaire.</p>
+            <p>Certains pays ne reconnaissent pas un divorce obtenu sans juge : les époux pourraient y rester mariés, même divorcés en France.</p>
+            <p>Avant toute estimation, l’avocat vérifie donc la procédure adaptée à votre situation : le site ne vous donne pas de montant, le cabinet vous répond par écrit sous 48 heures ouvrées.</p>
+            <label class="champ">Si vous le savez : nationalité de chacun de vous, pays du mariage, enregistrement auprès d’un consulat<textarea name="precision" maxlength="500" style="min-height: 96px" placeholder="Nationalités de chacun, double nationalité comprise ; ville et pays du mariage ; transcription éventuelle au consulat."></textarea></label>
+          </fieldset>
+          <button type="button" id="devis-modifier" class="orientation__modifier">Modifier ma réponse</button>
+        </section>
+
+        <fieldset class="etape" id="etape-divorce">
+          <legend class="etape__titre"><span class="surtitre">Étape 2</span><span class="etape__nom">Votre divorce</span></legend>
           <label class="champ">2. Date du mariage<input type="month" name="mariage" required /></label>
           <label class="champ">3. Régime matrimonial<select name="regime"><option>Communauté légale (sans contrat)</option><option>Séparation de biens</option><option>Participation aux acquêts</option><option>Communauté universelle</option><option>Je ne sais pas</option></select></label>
           <label class="champ">4. Enfants mineurs ou à charge (convention parentale)<select name="enfants"><option>Non</option><option>Oui</option></select></label>
@@ -27,11 +41,15 @@ import Jeton from '../../components/Jeton.astro';
           <label class="champ">6. Y a-t-il des biens à partager (immobilier, comptes, dettes communes) ?<select name="partage"><option>Non</option><option>Oui — partage du régime matrimonial ou convention d’indivision</option></select></label>
           <label class="champ">7. Où en est votre accord ?<select name="accord"><option>Nous sommes d’accord sur tout</option><option>Il reste des points à négocier</option><option>Nous sommes loin d’un accord</option></select></label>
           <label class="champ">8. Signature de la convention<select name="lieu"><option>Au cabinet, à Rennes</option><option>Hors Rennes (déplacement en sus)</option></select></label>
-        </div>
-        <label class="champ"><span id="devis-courriel">Votre courriel pour recevoir l’estimation</span><input type="email" name="email" required autocomplete="email" /></label>
-        <input type="text" name="site" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
-        <Jeton formulaire="devis" />
-        <button type="submit" class="btn btn--plein" style="align-self: flex-start">Recevoir mon estimation</button>
+        </fieldset>
+
+        <fieldset class="etape" id="etape-envoi">
+          <legend class="etape__titre"><span class="surtitre" id="devis-envoi-numero">Étape 3</span><span class="etape__nom" id="devis-envoi-nom">Recevoir l’estimation</span></legend>
+          <label class="champ"><span id="devis-courriel">Votre courriel pour recevoir l’estimation</span><input type="email" name="email" required autocomplete="email" /></label>
+          <input type="text" name="site" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+          <Jeton formulaire="devis" />
+          <button type="submit" class="btn btn--plein" style="align-self: flex-start">Recevoir mon estimation</button>
+        </fieldset>
       </form>
       <div class="pile">
         <div class="carte"><h3>Ce que vous recevez</h3><p class="muet" style="font-size: 15px">Un ordre de grandeur, ni une promesse ni un plafond : les honoraires réels peuvent être inférieurs (dénouement rapide) ou supérieurs (conflit imprévu). L’avocat confirme ou ajuste par écrit sous 48 h ouvrées.</p><p class="muet" style="font-size: 15px">Nationalité étrangère ou mariage à l’étranger : pas d’estimation en ligne. Certains pays ne reconnaissent pas le divorce sans juge ; l’avocat vérifie d’abord la procédure, puis vous répond.</p></div>
@@ -39,26 +57,80 @@ import Jeton from '../../components/Jeton.astro';
       </div>
     </div>
   </section>
+  <style>
+    .etape { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+    .etape__titre { padding: 0; margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .etape__nom { font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--vert); }
+    .orientation { gap: 14px; border: 1px solid var(--laiton-clair); border-radius: var(--r); padding: 22px 24px; background: var(--ivoire); font-size: 15px; }
+    .orientation:focus { outline: 2px solid rgba(17, 53, 47, .15); }
+    .orientation p { margin: 0; }
+    .orientation__titre { font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--vert); }
+    .orientation__modifier { align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--laiton-sombre); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .orientation__modifier:hover { color: var(--vert); }
+  </style>
   <script>
-    // Question préalable : un lien avec l'étranger (ou un doute) remplace l'estimation par une vérification de l'avocat.
-    const choix = document.getElementById('devis-international') as HTMLSelectElement | null;
-    const etranger = document.getElementById('devis-etranger');
-    const suite = document.getElementById('devis-suite');
+    import { orienter, type Orientation } from '../../scripts/devis-orientation';
+    // Parcours en étapes : sans JavaScript, tout reste affiché (et le serveur décide seul) ; avec, l'étape 1 débouche sur l'orientation.
+    const form = document.getElementById('form-devis') as HTMLFormElement | null;
+    const situation = document.getElementById('etape-situation') as HTMLFieldSetElement | null;
+    const divorce = document.getElementById('etape-divorce') as HTMLFieldSetElement | null;
+    const envoi = document.getElementById('etape-envoi') as HTMLFieldSetElement | null;
+    const panneau = document.getElementById('devis-orientation');
+    const continuer = document.getElementById('devis-continuer') as HTMLButtonElement | null;
+    const modifier = document.getElementById('devis-modifier') as HTMLButtonElement | null;
+    const numeroEnvoi = document.getElementById('devis-envoi-numero');
+    const nomEnvoi = document.getElementById('devis-envoi-nom');
     const courriel = document.getElementById('devis-courriel');
-    const bouton = document.querySelector<HTMLButtonElement>('#form-devis button[type="submit"]');
-    const libelleBouton = bouton?.textContent ?? '';
-    const libelleCourriel = courriel?.textContent ?? '';
-    const maj = () => {
-      const verifier = choix?.value === 'Oui' || choix?.value === 'Je ne sais pas';
-      if (etranger) etranger.hidden = !verifier;
-      if (suite) {
-        suite.hidden = verifier;
-        suite.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((c) => { c.disabled = verifier; });
-      }
-      if (courriel) courriel.textContent = verifier ? 'Votre courriel pour recevoir la réponse du cabinet' : libelleCourriel;
-      if (bouton) bouton.textContent = verifier ? 'Transmettre ma demande au cabinet' : libelleBouton;
+    const bouton = envoi?.querySelector<HTMLButtonElement>('button[type="submit"]') ?? null;
+    const blocs = [...(panneau?.querySelectorAll<HTMLFieldSetElement>('[data-orientation]') ?? [])];
+    const libelles = { nom: nomEnvoi?.textContent ?? '', courriel: courriel?.textContent ?? '', bouton: bouton?.textContent ?? '' };
+
+    /** Affiche ou masque une étape ; masquée, elle est désactivée (ses champs obligatoires ne bloquent pas l'envoi). */
+    const etape = (f: HTMLFieldSetElement | null, visible: boolean) => { if (f) { f.hidden = !visible; f.disabled = !visible; } };
+
+    const reponses = () => ({ international: (form?.elements.namedItem('international') as HTMLSelectElement | null)?.value ?? '' });
+
+    /** Retour à l'étape 1 : la suite reste masquée tant que l'orientation n'est pas recalculée. */
+    const reprendre = () => {
+      etape(divorce, false); etape(envoi, false);
+      blocs.forEach((b) => etape(b, false));
+      if (panneau) panneau.hidden = true;
+      if (continuer) continuer.hidden = false;
     };
-    choix?.addEventListener('change', maj);
-    maj();
+
+    const afficher = (o: Orientation) => {
+      const estimation = o === 'estimation';
+      const bloc = blocs.find((b) => b.dataset.orientation === o) ?? null;
+      blocs.forEach((b) => etape(b, b === bloc));
+      if (panneau) panneau.hidden = !bloc;
+      etape(divorce, estimation);
+      etape(envoi, true);
+      if (numeroEnvoi) numeroEnvoi.textContent = estimation ? 'Étape 3' : 'Étape 2';
+      if (nomEnvoi) nomEnvoi.textContent = estimation ? libelles.nom : 'Transmettre votre demande au cabinet';
+      if (courriel) courriel.textContent = estimation ? libelles.courriel : 'Votre courriel pour recevoir la réponse du cabinet';
+      if (bouton) bouton.textContent = estimation ? libelles.bouton : 'Transmettre ma demande au cabinet';
+      if (continuer) continuer.hidden = true;
+      const suite = (bloc ? panneau : divorce) as HTMLElement | null;
+      if (suite) {
+        if (suite === divorce) suite.setAttribute('tabindex', '-1');
+        suite.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        suite.focus({ preventScroll: true });
+      }
+    };
+
+    if (form && situation && continuer) {
+      reprendre();
+      continuer.addEventListener('click', () => {
+        const champs = [...situation.querySelectorAll<HTMLSelectElement | HTMLInputElement | HTMLTextAreaElement>('select, input, textarea')];
+        const invalide = champs.find((c) => !c.checkValidity());
+        if (invalide) { invalide.reportValidity(); return; }
+        afficher(orienter(reponses()));
+      });
+      situation.addEventListener('change', reprendre);
+      modifier?.addEventListener('click', () => {
+        reprendre();
+        situation.querySelector<HTMLSelectElement>('select')?.focus();
+      });
+    }
   </script>
 </Base>
