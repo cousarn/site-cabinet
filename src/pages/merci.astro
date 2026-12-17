@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cabinet } from '../data/cabinet';
+import { cabinet, bookings } from '../data/cabinet';
+import dip from '../../public/api/_devis-dip.json';
+const sortiesDevis = Object.entries(dip.sorties) as [string, { montant: boolean; titre: string }][];
 ---
 <Base title="Message envoyé | Cabinet Arnaud Cousin" description="Votre demande est bien arrivée au cabinet." noindex>
   <section class="section"><div class="conteneur pile" style="gap: 18px; max-width: 720px; padding-top: 72px; padding-bottom: 72px">
@@ -19,6 +21,8 @@ import { cabinet } from '../data/cabinet';
       <a id="merci-payer" href="#" class="btn btn--plein" rel="noopener">Payer par PayPal ou carte bancaire</a>
       <span class="muet" style="font-size: 14px">Page de paiement sécurisée PayPal — carte bancaire acceptée sans compte PayPal. Le cabinet ne voit jamais votre numéro de carte. Vous préférez un virement ? Le RIB est dans le courriel que vous venez de recevoir.</span>
     </div>
+    <!-- Titres des sorties du simulateur de devis divorce (api/_devis-dip.json), lus par le script selon ?orientation=. -->
+    <ul id="merci-orientations" hidden data-prix={bookings.prix.split(' · ')[0]}>{sortiesDevis.map(([cle, s]) => <li data-orientation={cle} data-montant={s.montant ? '1' : '0'}>{s.titre}</li>)}</ul>
     <p class="muet" style="font-size: 14px">Référence : <strong id="merci-ref">—</strong>. Urgence : <a href={`tel:${cabinet.telephoneE164}`}>{cabinet.telephone}</a>, prise de message 24h/24.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 14px"><a id="merci-rdv" href="/services/rendez-vous" class="btn btn--plein" style="display: none">Prendre rendez-vous</a><a id="merci-accueil" href="/" class="btn btn--plein">Retour à l’accueil</a><a href="/fiches" class="btn btn--contour">Lire les fiches pratiques</a></div>
   </div></section>
@@ -88,17 +92,30 @@ import { cabinet } from '../data/cabinet';
       document.getElementById('merci-rdv')!.style.display = '';
       document.getElementById('merci-accueil')!.className = 'btn btn--contour';
     }
-    if (objet === 'devis' && q.get('verifier')) {
-      /* Nationalité étrangère ou mariage à l'étranger (ou doute) : aucune estimation chiffrée. */
+    /* Simulateur de devis divorce : sortie de l'arbre de décision (?orientation=), sans montant ou avec estimation. */
+    const orientation = q.get('orientation') ?? '';
+    const listeOrientations = document.getElementById('merci-orientations');
+    const sortieDevis = [...(listeOrientations?.querySelectorAll<HTMLElement>('li') ?? [])].find((li) => li.dataset.orientation === orientation) ?? null;
+    if (objet === 'devis' && sortieDevis?.dataset.montant === '0') {
+      const prix = listeOrientations?.dataset.prix ?? '';
       titre.textContent = 'Votre demande est transmise au cabinet.';
-      texte.textContent = 'Le cabinet vous répond par écrit sous 48 heures ouvrées. Un accusé de réception vous a été adressé par courriel.';
+      texte.textContent = 'Cette orientation et vos réponses viennent de vous être adressées par courriel. Le cabinet vous répond aussi par écrit sous 48 heures ouvrées.';
       est.style.display = 'flex';
-      est.innerHTML = '<span class="surtitre">Pas d’estimation en ligne pour votre situation</span><span style="font-size: 15px">Le divorce par consentement mutuel se fait sans juge : une convention signée par chacun des époux et son avocat, puis déposée chez un notaire. Certains pays ne reconnaissent pas un divorce obtenu sans juge.</span><span class="muet" style="font-size: 14px">L’avocat vérifie d’abord la procédure adaptée à votre situation, avant tout chiffrage. Si un juge doit intervenir, le divorce peut rester amiable, selon une procédure et un coût différents.</span>';
+      const ligne = (classe: string, contenu: string, style: string) => { const s = document.createElement('span'); s.className = classe; s.textContent = contenu; s.setAttribute('style', style); return s; };
+      est.replaceChildren(
+        ligne('surtitre', 'Pas d’estimation en ligne pour votre situation', ''),
+        ligne('', sortieDevis.textContent ?? '', 'font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--vert)'),
+        ligne('muet', `Un premier rendez-vous (${prix}, une heure au plus, au cabinet, en visio ou par téléphone) permet d’examiner votre situation avec l’avocat.`, 'font-size: 14px'),
+      );
+      const rdv = document.getElementById('merci-rdv') as HTMLAnchorElement;
+      rdv.textContent = `Prendre un premier rendez-vous — ${prix}`;
+      rdv.style.display = '';
+      document.getElementById('merci-accueil')!.className = 'btn btn--contour';
     } else if (objet === 'devis') {
       titre.textContent = 'Votre estimation vous attend dans votre boîte mail.';
       const n = q.get('estimation');
       const ht = q.get('ht');
-      if (n) { est.style.display = 'flex'; est.innerHTML = `<span class="surtitre">Estimation des honoraires du cabinet</span><strong style="font-family: var(--serif); font-size: 36px; color: var(--vert)">${Number(n).toLocaleString('fr-FR')} € TTC</strong><span class="muet" style="font-size: 14px">${ht ? `soit ${Number(ht).toLocaleString('fr-FR')} € HT, TVA 20 % incluse. ` : ''}Ordre de grandeur, ni une promesse ni un plafond — hors avocat de votre conjoint, notaire et huissier. Confirmé ou ajusté par écrit sous 48 h ouvrées.</span>`; texte.textContent = q.get('dcm') === 'incertain' ? 'Vous indiquez être loin d’un accord : le divorce amiable suppose un accord complet ; la négociation est comprise dans l’estimation, et le divorce judiciaire reste possible si elle n’aboutit pas. Le détail vous a été envoyé par courriel.' : 'Le détail ligne par ligne vous a été envoyé par courriel.'; }
+      if (n) { est.style.display = 'flex'; est.innerHTML = `<span class="surtitre">Estimation des honoraires du cabinet</span><strong style="font-family: var(--serif); font-size: 36px; color: var(--vert)">${Number(n).toLocaleString('fr-FR')} € TTC</strong><span class="muet" style="font-size: 14px">${ht ? `soit ${Number(ht).toLocaleString('fr-FR')} € HT, TVA 20 % incluse. ` : ''}Ordre de grandeur, ni une promesse ni un plafond — hors avocat de votre conjoint, notaire et huissier. Confirmé ou ajusté par écrit sous 48 h ouvrées.</span>`; texte.textContent = (orientation === 'DCM_OK_INTERNATIONAL' ? `${sortieDevis?.textContent ?? ''} ` : '') + (q.get('dcm') === 'incertain' ? 'Vous indiquez être loin d’un accord : le divorce amiable suppose un accord complet ; la négociation est comprise dans l’estimation, et le divorce judiciaire reste possible si elle n’aboutit pas. Le détail vous a été envoyé par courriel.' : orientation === 'DCM_OK_INTERNATIONAL' ? 'Le détail ligne par ligne et cette précaution vous ont été envoyés par courriel.' : 'Le détail ligne par ligne vous a été envoyé par courriel.'); }
     }
   </script>
 </Base>

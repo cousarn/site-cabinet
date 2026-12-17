@@ -105,7 +105,7 @@ export const navigation = {
     { href: '/competence-territoriale', titre: 'Quel tribunal saisir ?', accroche: 'Moteur de compétence territoriale : un code postal ou une commune, et voici le tribunal judiciaire, le tribunal de proximité, le conseil de prud’hommes et la cour d’appel compétents — partout en France, outre-mer compris.', vedette: 'Outil gratuit' },
     { href: '/services/rendez-vous', titre: 'Prendre rendez-vous', accroche: 'Cabinet, visio ou téléphone, créneau choisi en ligne.' },
     { href: '/services/consultation-ecrite', titre: 'Consultation écrite en ligne', accroche: 'Une réponse d’avocat par écrit, sans vous déplacer. Dès 80 €.' },
-    { href: '/services/devis-divorce', titre: 'Devis divorce amiable', accroche: 'Votre estimation en huit questions, confirmée par l’avocat.' },
+    { href: '/services/devis-divorce', titre: 'Devis divorce amiable', accroche: 'Divorce sans juge possible ? Puis votre estimation, confirmée par l’avocat.' },
     { href: '/services/depot-pieces', titre: 'Déposer des pièces', accroche: 'Vos documents, en sécurité, directement dans votre dossier.' },
     { href: '/services/pre-entretien', titre: 'Assistant de pré-entretien', accroche: 'Une dizaine de minutes pour préparer votre rendez-vous.' },
     { href: '/notaires-confreres', titre: 'Notaires & confrères', accroche: 'Postulation, partage judiciaire : saisir le cabinet.' },

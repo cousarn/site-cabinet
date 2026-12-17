@@ -26,7 +26,7 @@ methode:
     texte: "Me Cousin examine avec vous les voies possibles du divorce judiciaire (divorce accepté, pour altération définitive du lien conjugal ou pour faute). Il prépare l’audience d’orientation et les demandes de mesures provisoires, puis défend vos intérêts jusqu’au jugement."
 encadre:
   titre: "Combien coûte un divorce amiable à Rennes ?"
-  texte: "Le forfait de base du cabinet est de 960 € TTC pour un divorce simple, sans enfant à charge, partage, prestation compensatoire ni négociation. Les honoraires de l’autre avocat et les frais de notaire s’ajoutent. Huit questions permettent d’estimer vos honoraires, que l’avocat confirme ou ajuste par écrit. En cas de nationalité étrangère ou de mariage à l’étranger, il vérifie d’abord la procédure."
+  texte: "Le forfait de base du cabinet est de 960 € TTC pour un divorce simple, sans enfant à charge, partage, prestation compensatoire ni négociation. Les honoraires de l’autre avocat et les frais de notaire s’ajoutent. Le simulateur en ligne vérifie d’abord que le divorce sans juge convient à votre situation, notamment s’il existe un lien avec l’étranger, puis estime vos honoraires, que l’avocat confirme ou ajuste par écrit."
   lien: "/services/devis-divorce"
   libelle: "Estimer mes honoraires"
 faq:

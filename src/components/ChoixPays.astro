@@ -1,0 +1,10 @@
+---
+/**
+ * Liste des pays du simulateur « Devis divorce amiable » (public/api/_devis-dip.json, noms français, codes ISO).
+ * france : propose « France » en tête (résidence, lieu du mariage) ; sans elle, la liste ne compte que les autres pays.
+ */
+import dip from '../../public/api/_devis-dip.json';
+interface Props { name: string; libelle: string; france?: boolean; }
+const { name, libelle, france = false } = Astro.props;
+---
+<label class="champ">{libelle}<select name={name} required><option value="">Choisissez</option>{france && <option value="france">France</option>}{france && <option disabled>──────────</option>}{dip.pays.map(([code, nom]) => <option value={code}>{nom}</option>)}</select></label>

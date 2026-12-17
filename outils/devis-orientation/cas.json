@@ -1,0 +1,444 @@
+{
+ "_source": "Cas de contrôle du § 6 de l'arbre de décision du 17/12/2026 (D-arbre-decision.md) ; réponses non précisées dans le § 6 : couple français, vivant en France, marié en France, sans autre élément. Cas complémentaires C1 à C6 : ajoutés par Claude pour le contrôle des réponses inattendues et des variantes, à valider.",
+ "controle": [
+  {
+   "n": 1,
+   "situation": "Deux Français, vivent en France, mariés en France",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_OK"
+  },
+  {
+   "n": 2,
+   "situation": "Français et Italienne, vivent en France, mariés en Italie",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "IT",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "IT"
+   },
+   "attendu": "DCM_OK_INTERNATIONAL"
+  },
+  {
+   "n": 3,
+   "situation": "Français et Suisse, vivent en France",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "CH"
+   },
+   "attendu": "DCM_OK_INTERNATIONAL"
+  },
+  {
+   "n": 4,
+   "situation": "Deux Algériens, vivent en France",
+   "reponses": {
+    "nat1": "autre",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat1": "DZ",
+    "pays_nat2": "DZ"
+   },
+   "attendu": "JUGE_CONSEILLE"
+  },
+  {
+   "n": 5,
+   "situation": "Franco-marocain et Française, vivent en France, mariés en France",
+   "reponses": {
+    "nat1": "fr_autre",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat1": "MA"
+   },
+   "attendu": "JUGE_CONSEILLE"
+  },
+  {
+   "n": 6,
+   "situation": "Deux Français, vivent en France, mariés à Tunis",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "TN",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "JUGE_CONSEILLE"
+  },
+  {
+   "n": 7,
+   "situation": "Deux Français, vivent en France, maison en Espagne (effets ue)",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "ue",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 8,
+   "situation": "Deux Français, vivent en France, l'enfant vit au Canada (hors_ue)",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "hors_ue",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "JUGE_CONSEILLE"
+  },
+  {
+   "n": 9,
+   "situation": "Français et Brésilienne, vivent en France",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "BR"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 10,
+   "situation": "Français et Danoise, vivent en France",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "DK"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 11,
+   "situation": "Deux Français, vivent à Londres",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "GB",
+    "res2": "GB",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 12,
+   "situation": "Deux Français, vivent en Allemagne",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "DE",
+    "res2": "DE",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_OK_INTERNATIONAL"
+  },
+  {
+   "n": 13,
+   "situation": "Français vivant en France, Américaine vivant aux États-Unis",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "US",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "US",
+    "der_res_fr": "non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 14,
+   "situation": "Deux Belges, l'un en France, l'autre en Belgique, dernière résidence commune en Belgique",
+   "reponses": {
+    "nat1": "autre",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "BE",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat1": "BE",
+    "pays_nat2": "BE",
+    "der_res_fr": "non"
+   },
+   "attendu": "DCM_IMPOSSIBLE"
+  },
+  {
+   "n": 15,
+   "situation": "Deux Belges, l'un en France, l'autre en Belgique, dernière résidence commune en France",
+   "reponses": {
+    "nat1": "autre",
+    "nat2": "autre",
+    "res1": "france",
+    "res2": "BE",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat1": "BE",
+    "pays_nat2": "BE",
+    "der_res_fr": "oui"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": 16,
+   "situation": "Français et Espagnole, vivent tous deux en Espagne",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "autre",
+    "res1": "ES",
+    "res2": "ES",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat2": "ES"
+   },
+   "attendu": "CONSULTATION"
+  },
+  {
+   "n": 17,
+   "situation": "Deux Américains, vivent aux États-Unis",
+   "reponses": {
+    "nat1": "autre",
+    "nat2": "autre",
+    "res1": "US",
+    "res2": "US",
+    "mariage_pays": "US",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "pays_nat1": "US",
+    "pays_nat2": "US"
+   },
+   "attendu": "DCM_IMPOSSIBLE"
+  },
+  {
+   "n": 18,
+   "situation": "Deux Français, vivent en France, l'un sous curatelle",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "oui",
+    "enfant_audition": "non"
+   },
+   "attendu": "JUGE_INTERNE"
+  },
+  {
+   "n": 19,
+   "situation": "Nationalité de l'époux : « je ne sais pas »",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "nsp",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_VERIF"
+  }
+ ],
+ "complementaires": [
+  {
+   "n": "C1",
+   "situation": "Ancien formulaire en cache : seule la question préalable « international » est envoyée",
+   "reponses": {
+    "international": "Non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": "C2",
+   "situation": "Valeur inattendue pour la nationalité (formulaire trafiqué)",
+   "reponses": {
+    "nat1": "suisse",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": "C3",
+   "situation": "Mariage transcrit (« oui ») sans pays indiqué",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "oui",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": "C4",
+   "situation": "Mariage en France, transcrit au consulat d'Algérie",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "oui",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "transcrit_pays": "DZ"
+   },
+   "attendu": "JUGE_CONSEILLE"
+  },
+  {
+   "n": "C5",
+   "situation": "Deux Français, l'un en France, l'autre en Suisse, dernière résidence commune : ne sait pas",
+   "reponses": {
+    "nat1": "fr",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "CH",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "non",
+    "der_res_fr": "nsp"
+   },
+   "attendu": "DCM_VERIF"
+  },
+  {
+   "n": "C6",
+   "situation": "Enfant qui demande à être entendu, couple franco-marocain",
+   "reponses": {
+    "nat1": "fr_autre",
+    "nat2": "fr",
+    "res1": "france",
+    "res2": "france",
+    "mariage_pays": "france",
+    "transcrit": "non",
+    "effets_etranger": "non",
+    "loi_choisie": "non",
+    "protection": "non",
+    "enfant_audition": "oui",
+    "pays_nat1": "MA"
+   },
+   "attendu": "JUGE_INTERNE"
+  }
+ ]
+}
