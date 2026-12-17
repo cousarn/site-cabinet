@@ -88,7 +88,13 @@ import { cabinet } from '../data/cabinet';
       document.getElementById('merci-rdv')!.style.display = '';
       document.getElementById('merci-accueil')!.className = 'btn btn--contour';
     }
-    if (objet === 'devis') {
+    if (objet === 'devis' && q.get('verifier')) {
+      /* Nationalité étrangère ou mariage à l'étranger (ou doute) : aucune estimation chiffrée. */
+      titre.textContent = 'Votre demande est transmise au cabinet.';
+      texte.textContent = 'Le cabinet vous répond par écrit sous 48 heures ouvrées. Un accusé de réception vous a été adressé par courriel.';
+      est.style.display = 'flex';
+      est.innerHTML = '<span class="surtitre">Pas d’estimation en ligne pour votre situation</span><span style="font-size: 15px">Le divorce par consentement mutuel se fait sans juge : une convention signée par chacun des époux et son avocat, puis déposée chez un notaire. Certains pays ne reconnaissent pas un divorce obtenu sans juge.</span><span class="muet" style="font-size: 14px">L’avocat vérifie d’abord la procédure adaptée à votre situation, avant tout chiffrage. Si un juge doit intervenir, le divorce peut rester amiable, selon une procédure et un coût différents.</span>';
+    } else if (objet === 'devis') {
       titre.textContent = 'Votre estimation vous attend dans votre boîte mail.';
       const n = q.get('estimation');
       const ht = q.get('ht');

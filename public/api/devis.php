@@ -6,6 +6,12 @@ exiger_post();
 controle_anti_robot('devis');
 limiter_debit('devis');
 
+// Question préalable : nationalité étrangère (double comprise) ou mariage célébré ou enregistré à l'étranger ou auprès d'un consulat.
+// Tout autre réponse que « Non » (Oui, Je ne sais pas, absente) : aucune estimation chiffrée, l'avocat vérifie d'abord la procédure
+// (certains pays ne reconnaissent pas le divorce sans juge).
+$international = champ('international', 20);
+if (!in_array($international, ['Non', 'Oui', 'Je ne sais pas'], true)) { $international = 'Non renseignée'; }
+$precision     = champ('precision', 500);
 $mariage       = champ('mariage', 7);
 $regime        = champ('regime', 60);
 $enfants       = champ('enfants', 40);
@@ -15,6 +21,37 @@ $accord        = champ('accord', 80);
 $lieu          = champ('lieu', 60);
 $email         = champ('email', 200);
 if (!email_valide($email)) { erreur('Un courriel valide est nécessaire pour recevoir l’estimation.'); }
+
+$signature = "Cabinet Arnaud Cousin — Avocat au Barreau de Rennes\n15 rue du Puits Mauger, 35000 Rennes · 02 30 96 33 35 · " . SITE_URL . "/services/devis-divorce\n";
+
+if ($international !== 'Non') {
+    $ref = reference();
+    $declare = match ($international) {
+        'Oui'            => "Vous indiquez que l'un de vous a une nationalité étrangère, ou que votre mariage a été célébré ou enregistré à l'étranger ou auprès d'un consulat.",
+        'Je ne sais pas' => "Vous ne savez pas si l'un de vous a une nationalité étrangère, ou si votre mariage a été célébré ou enregistré à l'étranger ou auprès d'un consulat.",
+        default          => "Votre demande ne dit pas si l'un de vous a une nationalité étrangère, ou si votre mariage a été célébré ou enregistré à l'étranger ou auprès d'un consulat.",
+    };
+    $corpsClient = "Bonjour,\n\nVotre demande est bien arrivée au cabinet (référence $ref).\n\n$declare\n\n"
+        . "Le divorce par consentement mutuel se fait sans juge : une convention signée par chacun des époux et son avocat, puis déposée chez un notaire.\n\n"
+        . "Certains pays ne reconnaissent pas un divorce obtenu sans juge : les époux pourraient y rester mariés, même divorcés en France.\n\n"
+        . "Avant toute estimation, Maître Cousin vérifie donc la procédure adaptée à votre situation. Si un juge doit intervenir, le divorce peut rester amiable, selon une procédure et un coût différents.\n\n"
+        . "Le cabinet vous répond par écrit sous 48 heures ouvrées." . ($precision === '' ? " Pour gagner du temps, vous pouvez répondre à ce courriel en indiquant la nationalité de chacun de vous, double nationalité comprise, le pays du mariage et, le cas échéant, son enregistrement auprès d'un consulat." : '') . "\n\n"
+        . $signature;
+    envoyer_mail($email, "Votre demande de divorce par consentement mutuel ($ref)", $corpsClient);
+
+    // Autres réponses : présentes seulement si le navigateur n'a pas masqué la suite du formulaire (JavaScript désactivé).
+    $autres = array_filter(['Mariage' => $mariage, 'Régime' => $regime, 'Enfants' => $enfants, 'Prestation compensatoire' => $compensatoire, 'Partage' => $partage, 'Accord' => $accord, 'Signature' => $lieu], fn($v) => $v !== '');
+    $corpsCabinet = "⚠ À VÉRIFIER AVANT TOUT DEVIS — nationalité étrangère ou mariage à l'étranger : " . mb_strtoupper($international) . "\n"
+        . "Précisions du demandeur : " . ($precision !== '' ? $precision : 'aucune') . "\n"
+        . "Aucune estimation n'a été envoyée au demandeur : il lui a été indiqué que certains pays ne reconnaissent pas le divorce sans juge et que l'avocat vérifie d'abord la procédure.\n\n"
+        . "Demande d'estimation DCM — réf. $ref\n\nCourriel : $email\n"
+        . ($autres ? implode(' · ', array_map(fn($k, $v) => "$k : $v", array_keys($autres), $autres)) . "\n" : '')
+        . "\nRéponse écrite annoncée sous 48 h ouvrées.\n";
+    $envoye = envoyer_mail($CONFIG['cabinet_email'], "[SITE] Devis DCM — ⚠ Nationalité ou mariage à l'étranger : $international — à vérifier ($ref)", $corpsCabinet, $email);
+
+    journal('devis', $envoye ? 'ok-a-verifier' : 'echec-mail');
+    merci('devis', ['ref' => $ref, 'verifier' => '1']);
+}
 
 $g = $CONFIG['devis']; $tva = (float)$CONFIG['tva'];
 $lignes = [['Forfait de base — divorce par consentement mutuel', (int)$g['base']]];
@@ -34,7 +71,7 @@ $ref = reference();
 $eur = fn(int $n) => number_format($n, 0, ',', ' ') . ' €';
 
 $detail = implode("\n", array_map(fn($l) => sprintf('  %-66s %9s HT', $l[0], $eur($l[1])), $lignes));
-$situation = "Mariage : $mariage · Régime : $regime · Enfants : $enfants · Prestation compensatoire : $compensatoire · Partage : $partage · Accord : $accord · Signature : $lieu";
+$situation = "Nationalité étrangère ou mariage à l'étranger : $international · Mariage : $mariage · Régime : $regime · Enfants : $enfants · Prestation compensatoire : $compensatoire · Partage : $partage · Accord : $accord · Signature : $lieu";
 
 $corpsClient = "Bonjour,\n\nVoici l'estimation demandée sur le site du cabinet (référence $ref).\n\n$detail\n\n"
     . "  Total HT : " . $eur($ht) . "   TVA 20 % : " . $eur($ttc - $ht) . "   Total TTC : " . $eur($ttc) . "\n\n"
@@ -42,10 +79,10 @@ $corpsClient = "Bonjour,\n\nVoici l'estimation demandée sur le site du cabinet 
     . ($dcmIncertain ? "Vous indiquez être loin d'un accord. Le divorce par consentement mutuel suppose un accord complet sur tout — enfants, pension, prestation compensatoire, partage. Le cabinet peut conduire cette négociation (ligne ci-dessus) ; si elle n'aboutit pas, un divorce judiciaire reste possible (dès 1 800 € TTC pour une situation simple).\n\n" : '')
     . "Ce montant est un ordre de grandeur, ni une promesse ni un plafond. Il ne comprend pas les honoraires de l'avocat de votre conjoint (un avocat par époux est obligatoire), les émoluments du notaire (dépôt de la convention ; acte de partage si immobilier) ni les éventuels actes d'huissier.\n\n"
     . "Maître Cousin confirme ou ajuste cette estimation par écrit sous 48 heures ouvrées, puis vous propose un rendez-vous de cadrage (cabinet, visio ou téléphone).\n\n"
-    . "Votre situation telle que déclarée : $situation\n\nCabinet Arnaud Cousin — Avocat au Barreau de Rennes\n15 rue du Puits Mauger, 35000 Rennes · 02 30 96 33 35 · " . SITE_URL . "/services/devis-divorce\n";
+    . "Votre situation telle que déclarée : $situation\n\n" . $signature;
 envoyer_mail($email, "Votre estimation de divorce par consentement mutuel ($ref)", $corpsClient);
 
-$corpsCabinet = "Demande d'estimation DCM — réf. $ref\n\nCourriel : $email\n$situation\n\n$detail\n\n  Total HT : " . $eur($ht) . " · TTC : " . $eur($ttc) . ($dcmIncertain ? "\n  ⚠ Loin d'un accord : DCM incertain." : '') . "\n" . ($notes ? "\n" . implode("\n", $notes) . "\n" : '') . "\nÀ confirmer ou ajuster sous 48 h ouvrées.\n";
+$corpsCabinet = "Nationalité étrangère ou mariage à l'étranger : non (déclaré par le demandeur).\n\nDemande d'estimation DCM — réf. $ref\n\nCourriel : $email\n$situation\n\n$detail\n\n  Total HT : " . $eur($ht) . " · TTC : " . $eur($ttc) . ($dcmIncertain ? "\n  ⚠ Loin d'un accord : DCM incertain." : '') . "\n" . ($notes ? "\n" . implode("\n", $notes) . "\n" : '') . "\nÀ confirmer ou ajuster sous 48 h ouvrées.\n";
 $envoye = envoyer_mail($CONFIG['cabinet_email'], "[SITE] Devis DCM — " . $eur($ttc) . " TTC ($ref)", $corpsCabinet, $email);
 
 journal('devis', $envoye ? 'ok' : 'echec-mail');

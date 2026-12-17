@@ -87,7 +87,7 @@ Fichiers propres au serveur, hors racine web, jamais écrasés, communs à la pr
 |---|---|---|
 | `contact.php` | formulaire de contact | cabinet (Reply-To client) + accusé de réception |
 | `saisine.php` | saisine notaires & confrères | cabinet + accusé « sous 24 h ouvrées » |
-| `devis.php` | estimation divorce par consentement mutuel (calcul serveur, grille dans `_lib.php` → `devis`) | client (détail ligne par ligne) + cabinet |
+| `devis.php` | estimation divorce par consentement mutuel (calcul serveur, grille dans `_lib.php` → `devis`) ; question préalable (17/12/2026) : nationalité étrangère ou mariage à l'étranger — « Oui », « Je ne sais pas » ou réponse absente = aucune estimation, l'avocat vérifie d'abord la procédure (sujet cabinet « [SITE] Devis DCM — ⚠ Nationalité ou mariage à l'étranger : … — à vérifier ») | client (détail ligne par ligne, ou explication sans montant) + cabinet |
 | `rendez-vous.php` | demande de rendez-vous : format, résumé de l'affaire (obligatoire), conflit d'intérêts, échéance ; stockée hors racine web dans `../consultations/rendez-vous-<réf>/`, puis créneau Bookings et règlement de 132 € | client + cabinet |
 | `rdv-decision.php` | rendez-vous d'un dossier en cours : validation (accusé de réception au client) ou annulation par le cabinet, liens signés du message « [SITE] Dossier en cours », confirmation par POST | client + cabinet |
 | `consultation.php` | consultation écrite : formule, question, pièces (stockées hors racine web dans `../consultations/consultation-<réf>/` et jointes au courriel du cabinet : 6 Mo par courriel, pièces plus lourdes classées dans SharePoint, reprise par la veille, voir `_pieces.php`), instructions de règlement | client + cabinet (pièces jointes) |
